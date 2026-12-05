@@ -432,31 +432,35 @@ export default function MangroveCareApp() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F0FDF4] text-[#052E16]">
+    <div className="relative min-h-screen flex flex-col text-[#052E16]">
+      <div
+        className="fixed inset-0 z-0"
+        style={{
+          backgroundImage: "url('/BakauBackground.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed",
+          filter: "blur(1px)",
+          pointerEvents: "none",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="fixed inset-0 z-0"
+        style={{ backgroundColor: "rgba(244, 247, 245, 0.45)", pointerEvents: "none" }}
+        aria-hidden="true"
+      />
+      <div className="relative z-10 flex min-h-screen flex-col">
       {/* Top Navigation Bar — Deep Canopy (#052E16), 64px height */}
       <header className="no-print bg-[#052E16] text-white border-b border-[#15803D]/40">
         <div className="mx-auto max-w-[1360px] min-h-[64px] px-4 sm:px-6 py-2.5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3">
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#15803D]/35 border border-[#4ADE80]/40"
+              className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px]"
               aria-hidden="true"
             >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-6 w-6 text-[#4ADE80]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 3c-3.5 2.4-5.5 5.6-5.5 9 0 2.1.8 3.6 2 4.5" />
-                <path d="M12 3c3.5 2.4 5.5 5.6 5.5 9 0 2.1-.8 3.6-2 4.5" />
-                <path d="M12 3v13" />
-                <path d="M12 16c-2.5.4-5 2.2-7 5" />
-                <path d="M12 16c2.5.4 5 2.2 7 5" />
-                <path d="M12 16v5" />
-              </svg>
+              <img src="/BakauRadarLogo3.png" alt="BakauRadar logo" className="h-full w-full rounded-[10px] object-contain" />
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="text-[20px] font-bold tracking-[-0.02em] text-white">
@@ -1703,6 +1707,7 @@ export default function MangroveCareApp() {
           </section>
         </main>
       )}
+    </div>
     </div>
   );
 }
