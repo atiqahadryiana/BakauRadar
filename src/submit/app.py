@@ -6,12 +6,25 @@ import uuid
 import os
 import boto3
 from datetime import datetime
+from decimal import Decimal
 
 ddb = boto3.resource('dynamodb')
 sfn = boto3.client('stepfunctions')
 
 TABLE = os.environ.get('TABLE', 'MangroveAssessments')
 STEP_FUNCTION_ARN = os.environ.get('STEP_FUNCTION_ARN')
+
+
+def convert_to_dynamodb_types(obj):
+    """Convert floats to Decimals for DynamoDB compatibility"""
+    if isinstance(obj, dict):
+        return {k: convert_to_dynamodb_types(v) for k, v in obj.items()}
+    elif isinstance(obj, list):
+        return [convert_to_dynamodb_types(item) for item in obj]
+    elif isinstance(obj, float):
+        return Decimal(str(obj))
+    else:
+        return obj
 
 
 def handler(event, context):
@@ -28,19 +41,23 @@ def handler(event, context):
         # Generate assessment ID
         assessment_id = str(uuid.uuid4())
 
+        # Convert input data for DynamoDB
+        input_data_safe = convert_to_dynamodb_types(input_data)
+
         # Store in DynamoDB
         table = ddb.Table(TABLE)
         table.put_item(
             Item={
                 'assessment_id': assessment_id,
-                'tree_id': input_data.get('tree_id'),
+                'tree_id': input_data_safe.get('tree_id'),
                 'created_at': datetime.utcnow().isoformat(),
                 'status': 'RUNNING',
-                'input': input_data,
+                'input': input_data_safe,
             }
         )
 
         # Start Step Functions execution
+        # Keep original input for Step Functions (use string serialization)
         execution_input = {
             'assessment_id': assessment_id,
             'input': input_data,
@@ -49,7 +66,7 @@ def handler(event, context):
         sfn.start_execution(
             stateMachineArn=STEP_FUNCTION_ARN,
             name=assessment_id,
-            input=json.dumps(execution_input),
+            input=json.dumps(execution_input, default=str),
         )
 
         return {

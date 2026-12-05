@@ -140,6 +140,67 @@ Resources:
       Handler: app.handler
       Role: !GetAtt LambdaRole.Arn
 
+  # Submit Lambda (API endpoint)
+  SubmitFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: bakauradar-submit
+      CodeUri: src/submit/
+      Handler: app.handler
+      Role: !GetAtt SubmitLambdaRole.Arn
+      Environment:
+        Variables:
+          STEP_FUNCTION_ARN: !Ref StepFunction
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BakauRadarApi
+            Path: /assessments
+            Method: post
+
+  # API Gateway
+  BakauRadarApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: BakauRadarApi
+      StageName: prod
+      Cors:
+        AllowMethods: "'GET, POST, PUT, DELETE, OPTIONS'"
+        AllowHeaders: "'Content-Type, Authorization'"
+        AllowOrigin: "'*'"
+
+  # Submit Lambda IAM Role (with Step Functions permissions)
+  SubmitLambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: 'sts:AssumeRole'
+      ManagedPolicyArns:
+        - 'arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+      Policies:
+        - PolicyName: DynamoDBAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'dynamodb:PutItem'
+                Resource: !GetAtt AssessmentsTable.Arn
+        - PolicyName: StepFunctionsAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'states:StartExecution'
+                Resource: !Ref StepFunction
+
   # Step Functions
   StepFunction:
     Type: AWS::StepFunctions::StateMachine
@@ -206,6 +267,10 @@ Resources:
                   - !GetAtt RenderFn.Arn
 
 Outputs:
+  ApiEndpoint:
+    Description: API Gateway endpoint URL
+    Value: !Sub 'https://${BakauRadarApi}.execute-api.${AWS::Region}.amazonaws.com/prod'
+
   FrontendUrl:
     Description: S3 website endpoint
     Value: !GetAtt FrontendBucket.WebsiteURL

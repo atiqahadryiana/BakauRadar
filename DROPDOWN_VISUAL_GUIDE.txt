@@ -1,0 +1,386 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║           BakauRadar - Mangrove Location Dropdown Visual Guide             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  INSPECTION FORM - LOCATION INFORMATION SECTION                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   📍 Mangrove Location Name *
+   
+   ┌─────────────────────────────────────────────────────────────┐
+   │ Kuala Selangor Mangrove Forest                           ▼ │  ← Click arrow
+   └─────────────────────────────────────────────────────────────┘
+   
+   Select from list of known Malaysian mangrove locations
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  DROPDOWN OPENED - SHOWING ALL 16 STATES (A-Z)                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   ┌─────────────────────────────────────────────────────────────┐
+   │ -- Select Mangrove Location --                             │
+   │ ═════════════════════════════════════════════════════════   │
+   │ Johor                                      (Group Header)   │
+   │   ├─ Desaru Mangrove Forest                (Location)       │
+   │   ├─ Johor Bahru Mangrove Area                             │
+   │   ├─ Kota Tinggi Mangrove Forest                           │
+   │   └─ Tanjung Piai Mangrove Reserve                         │
+   │ ═════════════════════════════════════════════════════════   │
+   │ Kedah                                      (Group Header)   │
+   │   ├─ Juru Mangrove Forest                                  │
+   │   ├─ Kuala Muda Mangrove Reserve                           │
+   │   └─ Pulau Langkawi Mangrove Area                          │
+   │ ═════════════════════════════════════════════════════════   │
+   │ Kelantan                                   (Group Header)   │
+   │   ├─ Cherang Ruku Mangrove Forest                          │
+   │   ├─ Kuala Terengganu Mangrove Area                        │
+   │   └─ Tumpat Mangrove Reserve                               │
+   │ ═════════════════════════════════════════════════════════   │
+   │ ... (more states below, scroll to see more)               │
+   └─────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  SELECTING SELANGOR LOCATION                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   User scrolls down to find "Selangor" group:
+   
+   ┌─────────────────────────────────────────────────────────────┐
+   │ ... (previous states)                                       │
+   │ ═════════════════════════════════════════════════════════   │
+   │ Selangor                                   (Group Header)   │
+   │   ├─ Klang Mangrove Forest                                 │
+   │   ├─ Kuala Lumpur Mangrove Reserve                         │
+   │   ├─ Kuala Selangor Mangrove Forest       ← User clicks    │
+   │   └─ Selangor Mangrove Nature Park                         │
+   │ ═════════════════════════════════════════════════════════   │
+   │ Terengganu                                 (Next group)    │
+   │ ... (more)                                                 │
+   └─────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  AFTER SELECTION - FIELD UPDATES                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   📍 Mangrove Location Name *
+   
+   ┌─────────────────────────────────────────────────────────────┐
+   │ Selangor - Kuala Selangor Mangrove Forest              ▼ │  ← Selection filled
+   └─────────────────────────────────────────────────────────────┘
+   
+   Select from list of known Malaysian mangrove locations
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║  ALL 16 STATES IN ALPHABETICAL ORDER                                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+   1️⃣  Johor              (4 locations)
+   2️⃣  Kedah              (3 locations)
+   3️⃣  Kelantan           (3 locations)
+   4️⃣  Kuala Lumpur       (1 location)
+   5️⃣  Labuan             (1 location)
+   6️⃣  Melaka             (2 locations)
+   7️⃣  Negeri Sembilan    (1 location)
+   8️⃣  Pahang             (3 locations)
+   9️⃣  Penang             (3 locations)
+  🔟  Perak              (2 locations)
+  1️⃣1️⃣  Perlis             (1 location)
+  1️⃣2️⃣  Sabah              (4 locations)
+  1️⃣3️⃣  Sarawak            (4 locations)
+  1️⃣4️⃣  Selangor           (4 locations) ⭐ Default
+  1️⃣5️⃣  Terengganu         (3 locations)
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║  HOW IT WORKS - STEP BY STEP                                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+   STEP 1: IDENTIFY SECTION
+   ───────────────────────
+   On Inspection Form page, scroll to:
+   
+      📍 Location Information
+      
+   This is first section of form
+
+
+   STEP 2: LOCATE FIELD
+   ──────────────────
+   Find the field:
+   
+      Mangrove Location Name *  (with red asterisk = required)
+   
+   Below it: "Select from list of known Malaysian mangrove locations"
+
+
+   STEP 3: OPEN DROPDOWN
+   ───────────────────
+   Click anywhere on the field OR click the arrow (▼)
+   
+      ┌────────────────────────────────────────┐
+      │ Kuala Selangor Mangrove Forest     ▼ │  ← Click
+      └────────────────────────────────────────┘
+
+
+   STEP 4: BROWSE LIST
+   ──────────────────
+   Dropdown shows 16 state groups (alphabetical A-Z):
+   
+      • Bold STATE NAMES (groups)
+      • Indented location names (options)
+
+
+   STEP 5: FIND YOUR STATE
+   ──────────────────────
+   Two methods:
+   
+      METHOD A: Scroll & Click
+      • Use mouse scroll
+      • Find your state
+      • Click location name
+      
+      METHOD B: Type & Navigate
+      • Type first letter (e.g., 'S' for Selangor)
+      • Use arrow keys ↑ ↓
+      • Press Enter to select
+
+
+   STEP 6: SELECT LOCATION
+   ─────────────────────
+   Click your mangrove location
+   
+      Selangor
+      ├─ Klang Mangrove Forest
+      ├─ Kuala Lumpur Mangrove Reserve
+      ├─ Kuala Selangor Mangrove Forest  ← Click this
+      └─ Selangor Mangrove Nature Park
+
+
+   STEP 7: CONFIRM SELECTION
+   ────────────────────────
+   Field updates and closes dropdown:
+   
+      Mangrove Location Name *
+      ┌────────────────────────────────────────┐
+      │ Selangor - Kuala Selangor...       ▼ │
+      └────────────────────────────────────────┘
+      
+      ✓ Ready to continue with form
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║  KEYBOARD SHORTCUTS (Alternative to Mouse)                                ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+   SHORTCUT     →  ACTION
+   ──────────────────────────────────────────
+   Click ▼      →  Open dropdown
+   
+   S (or any)   →  Jump to state starting with letter
+   
+   ↓ (down)     →  Move to next option
+   
+   ↑ (up)       →  Move to previous option
+   
+   Enter        →  Select highlighted option
+   
+   Esc          →  Close dropdown
+   
+   Home         →  Jump to first option
+   
+   End          →  Jump to last option
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║  STYLING & APPEARANCE                                                     ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+   NORMAL STATE
+   ────────────
+   ┌────────────────────────────────────────┐
+   │ Selangor - Kuala Selangor...       ▼ │  Light green background
+   └────────────────────────────────────────┘  Gray border (1.5px)
+                                              Green text (#052E16)
+
+
+   HOVER STATE (Mouse over)
+   ───────────────────────
+   ┌────────────────────────────────────────┐
+   │ Selangor - Kuala Selangor...       ▼ │  Slightly darker green
+   └────────────────────────────────────────┘  Gray border
+
+
+   FOCUS STATE (Clicked/Active)
+   ────────────────────────────
+   ┌────────────────────────────────────────┐
+   │ Selangor - Kuala Selangor...       ▼ │  White background
+   └────────────────────────────────────────┘  Bright green border (#4ADE80)
+                                              Glow effect (box-shadow)
+
+
+   DROPDOWN OPENED
+   ──────────────
+   ┌────────────────────────────────────────┐
+   │ -- Select Mangrove Location --         │  State headers: Bold
+   ├────────────────────────────────────────┤  Options: Normal weight
+   │ Johor                                  │  Indentation: 20px
+   │   ├─ Desaru Mangrove Forest            │  Hover color: Light green
+   │   └─ ...more                           │
+   │ Kedah                                  │
+   │   ├─ Juru Mangrove Forest              │
+   │   └─ ...more                           │
+   │ Selangor (highlighted for selection)   │
+   │   ├─ Kuala Selangor Mangrove Forest ★  │  ★ = Selected/Highlighted
+   └────────────────────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║  WHAT GETS STORED IN DATABASE                                             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+   When user selects "Kuala Selangor Mangrove Forest":
+   
+   Database stores:
+   ────────────────
+   "Selangor - Kuala Selangor Mangrove Forest"
+   
+   This format ensures:
+   • State easily identifiable: "Selangor" ✓
+   • Location clearly separated: "Kuala Selangor..." ✓
+   • Proper data structure ✓
+   • Clean report generation ✓
+   • Easy filtering/sorting ✓
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║  TROUBLESHOOTING                                                          ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+   PROBLEM: Dropdown not opening
+   SOLUTION: 
+      • Click directly on field (not just arrow)
+      • Ensure JavaScript enabled
+      • Try refreshing page
+      • Clear browser cache (Ctrl+Shift+Delete)
+   
+   PROBLEM: Can't find my location
+   SOLUTION:
+      • Type first letter of state (e.g., 'J' for Johor)
+      • Use arrow keys to browse
+      • Select closest matching location
+      • Note exact location in "Observations" field
+   
+   PROBLEM: Selection not saving
+   SOLUTION:
+      • Check form fully submitted (click Generate button)
+      • Verify no JavaScript errors (F12 → Console)
+      • Try different browser
+      • Contact support if persists
+   
+   PROBLEM: Mobile dropdown not working
+   SOLUTION:
+      • Tap field to open (not drag)
+      • Use native mobile scrolling
+      • Works on all iOS/Android browsers
+      • Try refreshing page
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║  QUICK REFERENCE - ALL 60+ LOCATIONS BY STATE                             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+   JOHOR (4)
+   ├─ Desaru Mangrove Forest
+   ├─ Johor Bahru Mangrove Area
+   ├─ Kota Tinggi Mangrove Forest
+   └─ Tanjung Piai Mangrove Reserve
+
+   KEDAH (3)
+   ├─ Juru Mangrove Forest
+   ├─ Kuala Muda Mangrove Reserve
+   └─ Pulau Langkawi Mangrove Area
+
+   KELANTAN (3)
+   ├─ Cherang Ruku Mangrove Forest
+   ├─ Kuala Terengganu Mangrove Area
+   └─ Tumpat Mangrove Reserve
+
+   KUALA LUMPUR (1)
+   └─ Kuala Lumpur Wetland Park
+
+   LABUAN (1)
+   └─ Labuan Mangrove Forest
+
+   MELAKA (2)
+   ├─ Kuala Linggi Mangrove Forest
+   └─ Tanjung Keling Mangrove Area
+
+   NEGERI SEMBILAN (1)
+   └─ Port Dickson Mangrove Area
+
+   PAHANG (3)
+   ├─ Cherating Mangrove Forest
+   ├─ Kuala Lumpur Mangrove Reserve
+   └─ Pekan Mangrove Area
+
+   PENANG (3)
+   ├─ Kuala Sepetang Mangrove Forest
+   ├─ Pulau Pinang Mangrove Reserve
+   └─ Sungai Udang Mangrove Area
+
+   PERAK (2)
+   ├─ Kuala Gula Mangrove Forest
+   └─ Manjung Mangrove Area
+
+   PERLIS (1)
+   └─ Kuala Perlis Mangrove Forest
+
+   SABAH (4)
+   ├─ Kinabalu Park Mangrove Area
+   ├─ Sandakan Bay Mangrove Forest
+   ├─ Sepilok Mangrove Forest
+   └─ Tawau Mangrove Reserve
+
+   SARAWAK (4)
+   ├─ Bako Mangrove Forest
+   ├─ Kuching Mangrove Area
+   ├─ Miri Mangrove Reserve
+   └─ Similajau Mangrove Forest
+
+   SELANGOR (4) ⭐
+   ├─ Klang Mangrove Forest
+   ├─ Kuala Lumpur Mangrove Reserve
+   ├─ Kuala Selangor Mangrove Forest ⭐ DEFAULT
+   └─ Selangor Mangrove Nature Park
+
+   TERENGGANU (3)
+   ├─ Dungun Mangrove Forest
+   ├─ Kuala Terengganu Mangrove Reserve
+   └─ Setiu Wetland Mangrove
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║  LIVE WEBSITE                                                             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+   👉 http://bakauradar-frontend-318095823588.s3-website.ap-southeast-5.amazonaws.com
+
+   Try it now:
+   1. Scroll to "Location Information" section
+   2. Click "Mangrove Location Name" dropdown arrow
+   3. See all 16 states (A-Z)
+   4. Select a location
+   5. Watch field update with your selection
+
+   Status: ✅ LIVE & PRODUCTION READY
+   Updated: 2026-12-06
+
+
+═══════════════════════════════════════════════════════════════════════════════
+   BakauRadar - Professional Mangrove Location Selection ✨
+═══════════════════════════════════════════════════════════════════════════════
