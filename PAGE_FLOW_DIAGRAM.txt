@@ -1,0 +1,242 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                    BAKAURADAR MULTI-PAGE INTERFACE FLOW                        ║
+║                              User Journey Map                                  ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│                        🌿 BakauRadar Header (Sticky)                        │
+│                   [Logo] "BakauRadar" .............. [v1.0]                │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│    [📋 Inspection] [👁️ Preview] [📊 Report] [📥 Export & Share]            │
+│    └─ Active Tab (Underline)                                               │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+                              START HERE
+                                  ↓
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                        PAGE 1: INSPECTION (📋)                              ┃
+┃                     Form Data Entry - User Fills Here                       ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃                                                                              ┃
+┃  ┌─ SECTION 1: 🌳 TREE IDENTIFICATION ───────────────────────────────────┐ ┃
+┃  │                                                                        │ ┃
+┃  │  [Tree ID: MNG-001]        [Species: Rhizophora apiculata]           │ ┃
+┃  │  [Date: YYYY-MM-DD]        [Inspector: __________]                   │ ┃
+┃  │                                                                        │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ SECTION 2: 📐 PHYSICAL MEASUREMENTS ──────────────────────────────────┐ ┃
+┃  │                                                                        │ ┃
+┃  │  [Height (m): __]                [Trunk Diameter (cm): __]           │ ┃
+┃  │                                                                        │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ SECTION 3: 🔍 CONDITION ASSESSMENT ───────────────────────────────────┐ ┃
+┃  │                                                                        │ ┃
+┃  │  [Condition: Fair ▼]       [Root Condition: ________]                │ ┃
+┃  │  [Leaf Condition: ____]     [Soil Condition: ____]                   │ ┃
+┃  │                                                                        │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ SECTION 4: 🌊 ENVIRONMENTAL OBSERVATIONS ──────────────────────────────┐ ┃
+┃  │                                                                        │ ┃
+┃  │  [Erosion Signs: ________]   [Water Condition: ____]                │ ┃
+┃  │  [Physical Damage: ________]                                          │ ┃
+┃  │                                                                        │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ SECTION 5: 📝 ADDITIONAL NOTES ───────────────────────────────────────┐ ┃
+┃  │                                                                        │ ┃
+┃  │  [Observations (textarea):                                           │ ┃
+┃  │                                                        ]               │ ┃
+┃  │                                                                        │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  Completeness Indicator: [6/14 Fields Supplied]                             ┃
+┃                                                                              ┃
+┃  ┌─────────────────────────────────────────────────────────────────────────┐ ┃
+┃  │ [🚀 Generate Assessment]           [🔄 Clear Form]                    │ ┃
+┃  └─────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+                    USER CLICKS "Generate Assessment"
+                                 ↓
+                        Auto-Navigate to Preview
+                                 ↓
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                        PAGE 2: PREVIEW (👁️)                                 ┃
+┃                   Quick Summary - Auto Generated                            ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃                                                                              ┃
+┃  ┌─ KPI CARDS (3-Column Grid) ────────────────────────────────────────────┐ ┃
+┃  │                                                                        │ ┃
+┃  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐               │ ┃
+┃  │  │CLASSIFICATION│  │ RISK LEVEL   │  │COMPLETENESS  │               │ ┃
+┃  │  │     FAIR     │  │   MEDIUM     │  │      43%     │               │ ┃
+┃  │  └──────────────┘  └──────────────┘  └──────────────┘               │ ┃
+┃  │                                                                        │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ INSPECTION SUMMARY TABLE ────────────────────────────────────────────┐ ┃
+┃  │ Tree ID | Species | Condition | Root | Height | Erosion            │ ┃
+┃  │ MNG-001 | R. apic | Fair      | Expos| —      | Visible            │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ KEY FINDINGS ─────────────────────────────────────────────────────────┐ ┃
+┃  │ • Root Status: Partially exposed roots                               │ ┃
+┃  │ • Leaf Condition: Healthy                                            │ ┃
+┃  │ • Environmental Stress: Visible erosion near the tree                │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ RECOMMENDED ACTIONS ──────────────────────────────────────────────────┐ ┃
+┃  │ • Schedule targeted field inspection within 3 months                 │ ┃
+┃  │ • Monitor soil erosion with fixed reference markers                 │ ┃
+┃  │ • Document root exposure changes at each visit                       │ ┃
+┃  │ • Maintain disturbance buffer around tree                            │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+              USER CLICKS "Assessment Report" TAB
+                           ↓
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                     PAGE 3: ASSESSMENT REPORT (📊)                          ┃
+┃                   Professional Complete Report                             ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃                                                                              ┃
+┃  ┌─ COMPLIANCE BANNER (Dark + Green Accent) ──────────────────────────────┐ ┃
+┃  │ 🔍 PRELIMINARY AI-GENERATED ASSESSMENT                               │ ┃
+┃  │ Field verification by a qualified environmental officer required.    │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  Mangrove Assessment Report                                                 ┃
+┃  ════════════════════════════════════════════════════════════════════       ┃
+┃                                                                              ┃
+┃  ┌─ TREE INFORMATION TABLE ──────────────────────────────────────────────┐ ┃
+┃  │ Field             | Value                                           │ ┃
+┃  │ Tree ID           | MNG-001                                          │ ┃
+┃  │ Species           | Rhizophora apiculata                            │ ┃
+┃  │ Inspection Date   | Not recorded                                     │ ┃
+┃  │ Inspector         | Not recorded                                     │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ PHYSICAL MEASUREMENTS TABLE ────────────────────────────────────────┐ ┃
+┃  │ Field             | Value                                           │ ┃
+┃  │ Height            | — m                                              │ ┃
+┃  │ Trunk Diameter    | — cm                                             │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ CONDITION ASSESSMENT TABLE ──────────────────────────────────────────┐ ┃
+┃  │ Field             | Value                                           │ ┃
+┃  │ Tree Condition    | Fair                                             │ ┃
+┃  │ Root Condition    | Partially exposed roots                         │ ┃
+┃  │ Leaf Condition    | Healthy                                         │ ┃
+┃  │ Soil Condition    | —                                                │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ ENVIRONMENTAL OBSERVATIONS TABLE ────────────────────────────────────┐ ┃
+┃  │ Field             | Value                                           │ ┃
+┃  │ Erosion Signs     | Visible erosion near the tree                   │ ┃
+┃  │ Water Condition   | —                                                │ ┃
+┃  │ Physical Damage   | —                                                │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  ┌─ RISK ASSESSMENT SUMMARY ────────────────────────────────────────────┐ ┃
+┃  │ Preliminary Risk: MEDIUM | Follow-up Required: Within 3 months    │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  [⚠️ Disclaimer: This is a preliminary assessment... verification required] ┃
+┃                                                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+              USER CLICKS "Export & Share" TAB
+                           ↓
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                      PAGE 4: EXPORT & SHARE (📥)                            ┃
+┃                   Download and Share Assessment                            ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃                                                                              ┃
+┃  Export & Share Assessment                                                  ┃
+┃  ═══════════════════════════════════════════════════════════                ┃
+┃                                                                              ┃
+┃  ┌─────────────────────────────────────────────────────────────────────────┐ ┃
+┃  │ [📥 Download Markdown (.md)]  [🖨️ Print / Save PDF]                   │ ┃
+┃  │ [🔗 Copy Share Link]                                                   │ ┃
+┃  └─────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┃  Export Options:                                                             ┃
+┃  • Markdown:  assessment-MNG-001-2026-12-06.md (download)                   ┃
+┃  • PDF:       Browser print dialog → Save as PDF                            ┃
+┃  • Share:     Copy text to clipboard                                        ┃
+┃                                                                              ┃
+┃  ┌─ RECENT ASSESSMENTS ──────────────────────────────────────────────────┐ ┃
+┃  │                                                                        │ ┃
+┃  │  MNG-001 - Rhizophora apiculata                                       │ ┃
+┃  │  Generated: Dec 6, 2026 03:28 PM                                     │ ┃
+┃  │  Condition: Fair                                                      │ ┃
+┃  │                                                                        │ ┃
+┃  └────────────────────────────────────────────────────────────────────────┘ ┃
+┃                                                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+                            END OF WORKFLOW
+
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                           QUICK NAVIGATION                                     ║
+╠════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                 ║
+║  At Any Point, You Can Click Any Tab to Navigate:                             ║
+║                                                                                 ║
+║   [📋 Inspection]  →  Fill or modify form                                      ║
+║   [👁️ Preview]     →  See quick summary (auto-navigates here after generation) ║
+║   [📊 Report]      →  View complete professional report                        ║
+║   [📥 Export]      →  Download, print, or share                               ║
+║                                                                                 ║
+║  Or click the logo to return to Inspection page at any time.                   ║
+║                                                                                 ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+DESIGN FEATURES:
+
+✓ Sticky Header & Navigation
+  → Always visible, easy access to all pages
+
+✓ Tab-Based Switching
+  → Smooth fade-in animations
+  → Active tab highlighted with underline
+  → Click logo to return to Inspection
+
+✓ Responsive Layout
+  → Desktop: All tabs visible, full-width content
+  → Tablet: Optimized spacing, 2-column layouts
+  → Mobile: Scrollable tabs, single-column layout
+
+✓ Color Coded Sections
+  → Green accents (MANGROVECARE theme)
+  → Status badges (Low/Medium/High)
+  → Professional typography (Poppins)
+
+✓ Information Architecture
+  → Clear progression (Form → Preview → Report → Export)
+  → Each page serves a specific purpose
+  → Minimal cognitive load
+
+
+DEVICE COMPATIBILITY:
+
+✓ Desktop (>1024px)       — Full experience
+✓ Tablet (768-1024px)     — Optimized spacing
+✓ Mobile (<768px)         — Touch-friendly tabs
+
+✓ Chrome, Firefox, Safari, Edge, Mobile Safari, Chrome Android

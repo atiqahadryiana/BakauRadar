@@ -1,9 +1,18 @@
 # BakauRadar – Step 6: Render Report
 # Generate Markdown report from validated input, rule engine output, and narrative (AI or fallback)
+# Store report back to DynamoDB and S3
 
 import json
+import os
+import boto3
 from datetime import date
 from common.constants import MANDATORY_LABEL, MANDATORY_STATEMENT
+
+ddb = boto3.resource('dynamodb')
+s3 = boto3.client('s3')
+
+TABLE = os.environ.get('TABLE', 'MangroveAssessments')
+BUCKET = os.environ.get('BUCKET', 'bakauradar-reports-318095823588')
 
 
 def fallback_narrative(event):
@@ -332,6 +341,7 @@ def handler(event, _ctx):
     """
     Render final report. Use AI narrative if available and post-check passed,
     otherwise use rule-based fallback.
+    Store report back to DynamoDB and S3.
     """
     use_ai = event.get("narrative_ok") and event.get("postcheck", {}).get("passed")
 
@@ -348,9 +358,42 @@ def handler(event, _ctx):
         fallback_used=not use_ai,
     )
 
+    assessment_id = event.get("assessment_id")
+    status = "COMPLETED" if use_ai else "COMPLETED_FALLBACK"
+
+    # Store to DynamoDB
+    try:
+        table = ddb.Table(TABLE)
+        table.update_item(
+            Key={'assessment_id': assessment_id},
+            UpdateExpression='SET #status = :status, report_markdown = :report, used_ai = :ai',
+            ExpressionAttributeNames={
+                '#status': 'status',
+            },
+            ExpressionAttributeValues={
+                ':status': status,
+                ':report': markdown,
+                ':ai': use_ai,
+            }
+        )
+    except Exception as e:
+        print(f"Warning: Could not update DynamoDB: {str(e)}")
+
+    # Store to S3
+    try:
+        key = f"{assessment_id}/report.md"
+        s3.put_object(
+            Bucket=BUCKET,
+            Key=key,
+            Body=markdown,
+            ContentType='text/markdown',
+        )
+    except Exception as e:
+        print(f"Warning: Could not store to S3: {str(e)}")
+
     return {
-        "assessment_id": event.get("assessment_id"),
+        "assessment_id": assessment_id,
         "report_markdown": markdown,
         "used_ai": use_ai,
-        "status": "COMPLETED" if use_ai else "COMPLETED_FALLBACK",
+        "status": status,
     }
