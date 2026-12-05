@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+:root {
+  /* MANGROVECARE Design Tokens (systemdesign.md) */
+  --mc-bg-surface: #F0FDF4;
+  --mc-accent-soft: #BBF7D0;
+  --mc-accent-bright: #4ADE80;
+  --mc-brand-primary: #15803D;
+  --mc-text-dark: #052E16;
+  --mc-card-white: #FFFFFF;
+
+  /* Semantic Aliases */
+  --color-bg-mint: var(--mc-bg-surface);
+  --color-accent-soft: var(--mc-accent-soft);
+  --color-primary-bright: var(--mc-accent-bright);
+  --color-primary-forest: var(--mc-brand-primary);
+  --color-text-canopy: var(--mc-text-dark);
+
+  /* Typography */
+  --mc-font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Shadows */
+  --mc-radius-sm: 6px;
+  --mc-radius-md: 10px;
+  --mc-radius-lg: 14px;
+  --mc-shadow-card: 0 4px 16px rgba(5, 46, 22, 0.06);
+  --mc-shadow-form: 0 4px 12px rgba(5, 46, 22, 0.05);
+}
+
+body {
+  background-color: var(--mc-bg-surface);
+  color: var(--mc-text-dark);
+  font-family: var(--mc-font-family);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.font-mono-code {
+  font-family: "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Input & Focus Tokens (systemdesign.md Section 4B) */
+.mc-input {
+  background-color: var(--mc-bg-surface);
+  border: 1px solid var(--mc-accent-soft);
+  border-radius: 8px;
+  color: var(--mc-text-dark);
+  font-family: var(--mc-font-family);
+  font-weight: 400;
+  font-size: 14px;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.mc-input::placeholder {
+  color: rgba(5, 46, 22, 0.45);
+}
+
+.mc-input:focus {
+  outline: none;
+  background-color: var(--mc-card-white);
+  border: 2px solid var(--mc-accent-bright);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+}
+
+.mc-input[aria-invalid="true"] {
+  border-color: #EF4444;
+  background-color: #FEF2F2;
+}
+
+.mc-card {
+  background-color: var(--mc-card-white);
+  border: 1px solid var(--mc-accent-soft);
+  border-radius: 12px;
+  box-shadow: var(--mc-shadow-form);
+}
+
+/* Rendered Markdown Report Typography & Tables (systemdesign.md Sections 3 & 4C) */
+.mangrove-report h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--mc-brand-primary);
+  border-bottom: 1px solid var(--mc-accent-soft);
+  padding-bottom: 0.3rem;
+}
+
+.mangrove-report p {
+  margin-top: 0.45rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.6;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--mc-text-dark);
+}
+
+.mangrove-report strong {
+  font-weight: 600;
+  color: var(--mc-text-dark);
+}
+
+.mangrove-report ul {
+  margin-top: 0.35rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.35rem;
+  list-style-type: disc;
+}
+
+.mangrove-report ul ul {
+  margin-top: 0.25rem;
+  margin-bottom: 0.3rem;
+  list-style-type: circle;
+}
+
+.mangrove-report li {
+  margin-bottom: 0.35rem;
+  line-height: 1.6;
+  font-size: 0.875rem;
+  color: var(--mc-text-dark);
+}
+
+/* Hide the raw first blockquote in the rendered view when dedicated Compliance Banner is shown */
+.mangrove-report > blockquote:first-child {
+  display: none;
+}
+
+.mangrove-report blockquote {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--mc-brand-primary);
+  background-color: var(--mc-bg-surface);
+  border-top: 1px solid var(--mc-accent-soft);
+  border-right: 1px solid var(--mc-accent-soft);
+  border-bottom: 1px solid var(--mc-accent-soft);
+  border-radius: 0 8px 8px 0;
+  color: var(--mc-text-dark);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.mangrove-report blockquote p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--mc-brand-primary);
+}
+
+.mangrove-report table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0 1.15rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--mc-accent-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mangrove-report thead tr {
+  background-color: var(--mc-brand-primary);
+}
+
+.mangrove-report th {
+  background-color: var(--mc-brand-primary);
+  color: var(--mc-card-white);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--mc-brand-primary);
+}
+
+.mangrove-report tbody tr:nth-child(odd) {
+  background-color: var(--mc-card-white);
+}
+
+.mangrove-report tbody tr:nth-child(even) {
+  background-color: var(--mc-bg-surface);
+}
+
+.mangrove-report td {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--mc-accent-soft);
+  vertical-align: top;
+  line-height: 1.55;
+  color: var(--mc-text-dark);
+}
+
+.mangrove-report hr {
+  margin: 1.25rem 0;
+  border-color: var(--mc-accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .mc-card {
+    box-shadow: none;
+    border-color: #BBF7D0;
+  }
+}
