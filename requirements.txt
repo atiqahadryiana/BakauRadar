@@ -1,0 +1,10 @@
+# BakauRadar – Runtime and Development Dependencies
+
+# AWS SDK (for Bedrock integration in deployed Lambda)
+boto3>=1.28.0
+
+# Testing
+pytest>=7.0.0
+
+# Optional: For local development
+# (not needed in Lambda, which has boto3 pre-installed)

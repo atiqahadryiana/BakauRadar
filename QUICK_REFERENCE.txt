@@ -1,0 +1,220 @@
+================================================================================
+                         BAKAURADAR QUICK REFERENCE
+================================================================================
+
+DEPLOYED TO: AWS Account 318095823588, Region ap-southeast-5 (Singapore)
+STACK NAME: bakauradar-app
+STATUS: UPDATE_COMPLETE ✓
+
+================================================================================
+                            ACCESSING THE SYSTEM
+================================================================================
+
+FRONTEND (Inspection Form):
+  http://bakauradar-frontend-318095823588.s3-website.ap-southeast-5.amazonaws.com
+
+AWS CONSOLE LINKS:
+  • Step Functions:  https://ap-southeast-5.console.aws.amazon.com/states
+  • Lambda:          https://ap-southeast-5.console.aws.amazon.com/lambda
+  • DynamoDB:        https://ap-southeast-5.console.aws.amazon.com/dynamodb
+  • S3:              https://s3.console.aws.amazon.com/s3
+
+================================================================================
+                          RUNNING A TEST (QUICK)
+================================================================================
+
+Option A - Python Script (Recommended):
+  cd c:\Users\adryi\Desktop\BakauRadar
+  python test-step-function.py
+  
+  → Runs MNG-001 test scenario
+  → Shows step-by-step execution
+  → Reports success/failure
+
+Option B - AWS Console:
+  1. Go to Step Functions console
+  2. Click "StepFunction-zBjUtrxEy7Dz"
+  3. Click "Start Execution"
+  4. Paste: {"input":{"tree_id":"TEST","species":"Rhizophora apiculata",...}}
+  5. Click "Start"
+  6. Monitor execution in real-time
+
+================================================================================
+                            MONITORING HEALTH
+================================================================================
+
+Recent Executions:
+  aws stepfunctions list-executions \
+    --state-machine-arn arn:aws:states:ap-southeast-5:318095823588:stateMachine:StepFunction-zBjUtrxEy7Dz \
+    --region ap-southeast-5 \
+    --profile sandbox
+
+Recent Errors (Lambda logs):
+  aws logs tail /aws/lambda/bakauradar-validate --follow \
+    --region ap-southeast-5 --profile sandbox
+
+Generated Reports:
+  aws s3 ls s3://bakauradar-reports-318095823588/ \
+    --region ap-southeast-5 --profile sandbox
+
+Assessments in Database:
+  aws dynamodb scan --table-name MangroveAssessments \
+    --region ap-southeast-5 --profile sandbox
+
+================================================================================
+                          COMMON ISSUES & FIXES
+================================================================================
+
+ISSUE: "No module named 'common'"
+  → Redeploy: sam deploy --template-file template.yaml ...
+  → Copies common module to each Lambda
+
+ISSUE: Bedrock timeout or error
+  → Expected - pipeline falls back to rule-based narrative
+  → Check CloudWatch logs: /aws/lambda/bakauradar-narrate
+  → System still generates valid assessment
+
+ISSUE: Frontend not loading (404)
+  → Check S3 bucket exists: bakauradar-frontend-318095823588
+  → Run: aws s3 sync frontend/ s3://bakauradar-frontend-... --delete
+
+ISSUE: Step Functions execution fails immediately
+  → Check State Machine definition: AWS Console > Step Functions
+  → Verify Lambda permissions: AWS Console > IAM > Roles > LambdaRole
+  → Check Lambda code: AWS Console > Lambda > bakauradar-validate
+
+================================================================================
+                          DEPLOYMENT/REDEPLOYMENT
+================================================================================
+
+After Code Changes:
+  1. cd c:\Users\adryi\Desktop\BakauRadar
+  2. Edit src/*/app.py as needed
+  3. sam build --use-container
+  4. sam deploy --stack-name bakauradar-app --region ap-southeast-5 --profile sandbox
+
+After Frontend Changes:
+  1. Edit frontend/index.html, config.js, etc.
+  2. aws s3 sync frontend/ s3://bakauradar-frontend-318095823588/ --delete \
+       --cache-control no-cache --region ap-southeast-5 --profile sandbox
+
+Full Redeployment (From Scratch):
+  → See REDEPLOY.md
+
+================================================================================
+                            KEY MEASUREMENTS
+================================================================================
+
+Expected Pipeline Latency:        1.6-3.0 seconds
+Lambda Memory:                    512 MB per function
+Lambda Timeout:                   60 seconds (Narrate: 90 seconds)
+DynamoDB Billing:                 On-demand (no capacity limits)
+Monthly Cost (100 inspections):   ~$0.76
+API Rate Limit:                   None (serverless auto-scales)
+
+================================================================================
+                        STEP FUNCTION PIPELINE
+================================================================================
+
+INPUT: Inspection form data (14 fields)
+  → tree_id, species, height, diameter, condition, root_condition, ...
+
+STEP 1: VALIDATE
+  Output: Checks schema, counts fields (e.g., 6/14)
+
+STEP 2: RULES
+  Output: Classifies risk (EXCELLENT/GOOD/FAIR/POOR/CRITICAL)
+  
+STEP 3: NARRATE
+  Output: Generates text narrative (via Bedrock or fallback rules)
+  
+STEP 4: POSTCHECK
+  Output: Validates coherence, sanitizes data
+  
+STEP 5: RENDER
+  Output: Generates Markdown report, saves to S3 & DynamoDB
+
+FINAL OUTPUT:
+  {
+    "assessment_id": "MNG-001-...",
+    "report_markdown": "# Assessment Report...",
+    "status": "COMPLETED",
+    "used_ai": true/false,
+    "risk_level": "MEDIUM",
+    "classification": "FAIR"
+  }
+
+================================================================================
+                          DOCUMENTATION FILES
+================================================================================
+
+DEPLOYMENT_REPORT.md        - Full deployment summary with test results
+OPERATIONS_GUIDE.md         - Detailed operations, testing, monitoring
+REDEPLOY.md                 - Step-by-step redeployment guide
+QUICK_REFERENCE.txt         - This file
+test-step-function.py       - Python test script
+
+================================================================================
+                              AWS CLI PROFILE
+================================================================================
+
+Profile Name: sandbox
+Region: ap-southeast-5
+Account: 318095823588
+
+Usage: Add --profile sandbox --region ap-southeast-5 to all aws commands
+Example: aws lambda list-functions --profile sandbox --region ap-southeast-5
+
+Setup: 
+  aws sso login --profile sandbox
+  (Opens browser for SSO authentication)
+
+================================================================================
+                            SUPPORT CONTACTS
+================================================================================
+
+Deployment: Kiro AI (automated)
+AWS Account: (your-email@example.com)
+Issues: [GitHub/Jira/Internal tracker]
+AWS Support: Use AWS Support Plan for account 318095823588
+
+================================================================================
+                        DEPLOYMENT CHECKLIST
+================================================================================
+
+Pre-Deployment:
+  ☐ AWS CLI installed (v2.43+)
+  ☐ SAM CLI installed (v1.174+)
+  ☐ SSO configured (aws sso login --profile sandbox)
+  ☐ Code reviewed
+
+During Deployment:
+  ☐ CloudFormation stack created
+  ☐ Lambda functions deployed (5×)
+  ☐ DynamoDB table active
+  ☐ S3 buckets created
+  ☐ IAM roles assigned
+
+Post-Deployment:
+  ☐ Frontend accessible via S3 website endpoint
+  ☐ Test execution run successfully (python test-step-function.py)
+  ☐ MNG-001 test report generated
+  ☐ Mandatory disclaimer present in report
+  ☐ Documentation created (DEPLOYMENT_REPORT.md, etc.)
+
+Production Readiness:
+  ☐ CloudFront configured (for frontend CDN)
+  ☐ API Gateway implemented (for HTTP POST)
+  ☐ Cognito authentication (if needed)
+  ☐ SNS alerts configured
+  ☐ CloudWatch alarms set
+  ☐ Cost budget alerts enabled
+
+================================================================================
+
+For detailed information, refer to DEPLOYMENT_REPORT.md
+For operations, refer to OPERATIONS_GUIDE.md
+For redeployment, refer to REDEPLOY.md
+
+Last Updated: 2026-12-06
+Next Review: 2026-12-13

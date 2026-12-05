@@ -1,0 +1,18 @@
+{
+  "input": {
+    "tree_id": "MNG-001",
+    "species": "Rhizophora apiculata",
+    "height_m": null,
+    "trunk_diameter_cm": null,
+    "tree_condition": "Fair",
+    "root_condition": "Partially exposed roots",
+    "leaf_condition": "Healthy",
+    "soil_condition": null,
+    "erosion_signs": "Visible erosion near the tree",
+    "water_condition": null,
+    "physical_damage": null,
+    "observations": null,
+    "inspection_date": null,
+    "inspector_name": null
+  }
+}

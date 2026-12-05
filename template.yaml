@@ -1,0 +1,227 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: 'BakauRadar - AI Mangrove Inspection & Risk Assessment'
+
+Parameters:
+  ModelId:
+    Type: String
+    Default: 'anthropic.claude-opus-5'
+    Description: 'Bedrock model ID'
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 60
+    MemorySize: 512
+    Environment:
+      Variables:
+        TABLE: !Ref AssessmentsTable
+        BUCKET: !Ref ReportBucket
+        MODEL_ID: !Ref ModelId
+
+Resources:
+  # DynamoDB Table
+  AssessmentsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: MangroveAssessments
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: assessment_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: assessment_id
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+
+  # S3 Bucket for reports
+  ReportBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'bakauradar-reports-${AWS::AccountId}'
+      VersioningConfiguration:
+        Status: Enabled
+
+  # Frontend bucket
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'bakauradar-frontend-${AWS::AccountId}'
+      WebsiteConfiguration:
+        IndexDocument: index.html
+
+  # Lambda IAM Role
+  LambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: 'sts:AssumeRole'
+      ManagedPolicyArns:
+        - 'arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+      Policies:
+        - PolicyName: DynamoDBAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'dynamodb:PutItem'
+                  - 'dynamodb:GetItem'
+                  - 'dynamodb:UpdateItem'
+                Resource: !GetAtt AssessmentsTable.Arn
+        - PolicyName: S3Access
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 's3:PutObject'
+                  - 's3:GetObject'
+                Resource: !Sub '${ReportBucket.Arn}/*'
+        - PolicyName: BedrockAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'bedrock:InvokeModel'
+                Resource: '*'
+
+  # Validate Lambda
+  ValidateFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: bakauradar-validate
+      CodeUri: src/validate/
+      Handler: app.handler
+      Role: !GetAtt LambdaRole.Arn
+
+  # Rules Engine Lambda
+  RulesFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: bakauradar-rules
+      CodeUri: src/rules/
+      Handler: app.handler
+      Role: !GetAtt LambdaRole.Arn
+
+  # Post-Check Lambda
+  PostCheckFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: bakauradar-postcheck
+      CodeUri: src/postcheck/
+      Handler: app.handler
+      Role: !GetAtt LambdaRole.Arn
+
+  # Narrate Lambda
+  NarrateFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: bakauradar-narrate
+      CodeUri: src/narrate/
+      Handler: app.handler
+      Role: !GetAtt LambdaRole.Arn
+      Timeout: 90
+
+  # Render Lambda
+  RenderFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: bakauradar-render
+      CodeUri: src/render/
+      Handler: app.handler
+      Role: !GetAtt LambdaRole.Arn
+
+  # Step Functions
+  StepFunction:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      RoleArn: !GetAtt StepFunctionRole.Arn
+      DefinitionString: !Sub |
+        {
+          "Comment": "BakauRadar pipeline",
+          "StartAt": "Validate",
+          "States": {
+            "Validate": {
+              "Type": "Task",
+              "Resource": "${ValidateFn.Arn}",
+              "Next": "Rules"
+            },
+            "Rules": {
+              "Type": "Task",
+              "Resource": "${RulesFn.Arn}",
+              "Next": "Narrate"
+            },
+            "Narrate": {
+              "Type": "Task",
+              "Resource": "${NarrateFn.Arn}",
+              "TimeoutSeconds": 90,
+              "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.narrate_error", "Next": "PostCheck"}],
+              "Next": "PostCheck"
+            },
+            "PostCheck": {
+              "Type": "Task",
+              "Resource": "${PostCheckFn.Arn}",
+              "Next": "Render"
+            },
+            "Render": {
+              "Type": "Task",
+              "Resource": "${RenderFn.Arn}",
+              "End": true
+            }
+          }
+        }
+
+  # Step Functions Role
+  StepFunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: states.amazonaws.com
+            Action: 'sts:AssumeRole'
+      Policies:
+        - PolicyName: InvokeLambda
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: 'lambda:InvokeFunction'
+                Resource:
+                  - !GetAtt ValidateFn.Arn
+                  - !GetAtt RulesFn.Arn
+                  - !GetAtt NarrateFn.Arn
+                  - !GetAtt PostCheckFn.Arn
+                  - !GetAtt RenderFn.Arn
+
+Outputs:
+  FrontendUrl:
+    Description: S3 website endpoint
+    Value: !GetAtt FrontendBucket.WebsiteURL
+
+  FrontendBucketName:
+    Description: Frontend S3 bucket
+    Value: !Ref FrontendBucket
+
+  ReportBucketName:
+    Description: Reports S3 bucket
+    Value: !Ref ReportBucket
+
+  DynamoDBTableName:
+    Description: DynamoDB table name
+    Value: !Ref AssessmentsTable
+
+  StepFunctionArn:
+    Description: Step Functions state machine ARN
+    Value: !Ref StepFunction
