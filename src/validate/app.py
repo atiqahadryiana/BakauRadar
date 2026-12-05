@@ -26,11 +26,22 @@ def handler(event, _ctx):
     # 2. Validate types and ranges
     errors = []
 
-    for k in ("height_m", "trunk_diameter_cm"):
+    for k in ("height_m", "trunk_diameter_cm", "gpsAccuracy", "elevation"):
         v = d.get(k)
         if v is not None:
             if not isinstance(v, (int, float)) or v < 0:
                 errors.append(f"{FIELD_LABELS[k]} must be a number >= 0")
+    
+    # Validate latitude and longitude ranges
+    lat = d.get("latitude")
+    if lat is not None:
+        if not isinstance(lat, (int, float)) or not (-90 <= lat <= 90):
+            errors.append("Latitude must be between -90 and 90")
+    
+    lng = d.get("longitude")
+    if lng is not None:
+        if not isinstance(lng, (int, float)) or not (-180 <= lng <= 180):
+            errors.append("Longitude must be between -180 and 180")
 
     # 3. Validate enum values
     for k, scale in SCALES.items():
