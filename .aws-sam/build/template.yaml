@@ -183,7 +183,7 @@ Resources:
       StageName: prod
       Cors:
         AllowMethods: '''GET, POST, PUT, DELETE, OPTIONS'''
-        AllowHeaders: '''Content-Type, Authorization'''
+        AllowHeaders: '''Content-Type, Authorization, X-Amz-Date, X-Api-Key'''
         AllowOrigin: '''*'''
   SubmitLambdaRole:
     Type: AWS::IAM::Role

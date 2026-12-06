@@ -48,6 +48,7 @@ export function MeasurementInput({
             {allowedUnits.map((u) => (
               <button
                 key={u}
+                type="button"
                 onClick={() => handleUnitToggle(u)}
                 className={cn(
                   'px-2 py-1 text-xs font-medium rounded transition-colors',

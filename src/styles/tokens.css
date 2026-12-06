@@ -1,0 +1,375 @@
+/* BakauRadar Design Tokens - Light Botanical Green Palette */
+/* Lighter, airier greens for bright field conditions and relaxed mood */
+
+/* ============================================================================
+   LIGHT THEME TOKENS
+   ========================================================================== */
+:root {
+  /* Light Botanical Green Palette - Softer, Brighter Mood */
+  --mc-bg-surface: #F0FDF9;           /* Surface / Background - Mint white canvas */
+  --mc-accent-soft: #D1FAE5;          /* Soft Accent / Borders - Very light mint */
+  --mc-accent-bright: #6EE7B7;        /* Vibrant Highlight - Soft emerald */
+  --mc-brand-primary: #10B981;        /* Primary Brand / CTA - Lighter emerald green */
+  --mc-text-dark: #064E3B;            /* Deep Canopy / Text - Softer forest */
+  --mc-card-white: #FFFFFF;           /* Elevated cards and surfaces */
+
+  /* Semantic Mapping */
+  --color-bg: #F0FDF9;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #ECFDF5;
+  --color-border: #D1FAE5;
+  --color-text: #064E3B;
+  --color-text-2: #059669;
+  --color-muted: #10B981;
+
+  /* Primary */
+  --color-primary: #10B981;
+  --color-primary-hover: #059669;
+  --color-primary-contrast: #FFFFFF;
+
+  /* Accent */
+  --color-accent: #6EE7B7;
+
+  /* Semantic - Info */
+  --color-info-bg: #D1FAE5;
+  --color-info-text: #047857;
+
+  /* Semantic - Risk & Condition Badges */
+  /* LOW Risk / HEALTHY */
+  --color-healthy: #10B981;
+  --color-healthy-bg: #D1FAE5;
+  --color-healthy-text: #065F46;
+  --color-healthy-border: #6EE7B7;
+
+  /* MEDIUM Risk / FAIR */
+  --color-fair: #F59E0B;
+  --color-fair-bg: #FEF3C7;
+  --color-fair-text: #92400E;
+  --color-fair-border: #F59E0B;
+
+  /* HIGH Risk / POOR / CRITICAL */
+  --color-poor: #EF4444;
+  --color-poor-bg: #FEE2E2;
+  --color-poor-text: #991B1B;
+  --color-poor-border: #EF4444;
+
+  --color-critical: #EF4444;
+  --color-critical-bg: #FEE2E2;
+  --color-critical-text: #991B1B;
+  --color-critical-border: #EF4444;
+
+  /* Shadows - Softer botanical elevations */
+  --shadow-sm: 0 2px 4px rgba(6, 78, 59, 0.04);
+  --shadow-md: 0 4px 16px rgba(6, 78, 59, 0.08);
+  --mc-shadow-card: 0 4px 16px rgba(6, 78, 59, 0.08);
+
+  /* Spacing Scale (8px base) */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Typography - Poppins geometric sans-serif */
+  --mc-font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale - Hierarchical system */
+  /* H1 - App Title */
+  --type-h1-size: 1.75rem;        /* 28px */
+  --type-h1-weight: 700;
+  --type-h1-height: 1.25;
+  --type-h1-spacing: -0.02em;
+
+  /* H2 - Section Header */
+  --type-h2-size: 1.25rem;        /* 20px */
+  --type-h2-weight: 600;
+  --type-h2-height: 1.35;
+  --type-h2-spacing: -0.01em;
+
+  /* H3 - Card Title */
+  --type-h3-size: 1rem;           /* 16px */
+  --type-h3-weight: 600;
+  --type-h3-height: 1.40;
+  --type-h3-spacing: 0em;
+
+  /* Body - Report & Content */
+  --type-body-size: 0.875rem;     /* 14px */
+  --type-body-weight: 400;
+  --type-body-height: 1.60;
+  --type-body-spacing: 0em;
+
+  /* Label - Form & Table Headers */
+  --type-label-size: 0.8125rem;   /* 13px */
+  --type-label-weight: 500;
+  --type-label-height: 1.40;
+  --type-label-spacing: 0.01em;
+
+  /* Caption - Disclaimers */
+  --type-caption-size: 0.75rem;   /* 12px */
+  --type-caption-weight: 400;
+  --type-caption-height: 1.50;
+  --type-caption-spacing: 0.02em;
+
+  /* Borders & Radius - Botanical softness */
+  --mc-radius-sm: 6px;
+  --mc-radius-md: 10px;
+  --mc-radius-lg: 14px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Focus Indicator - Soft emerald highlight */
+  --focus-ring: 2px solid #10B981;
+  --focus-ring-offset: 2px;
+  --focus-ring-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+
+  /* Transitions */
+  --transition-fast: 150ms;
+  --transition-base: 200ms;
+  --easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================================
+   DARK THEME TOKENS
+   ========================================================================== */
+[data-theme="dark"] {
+  /* Dark mode with softer emerald accents */
+  --mc-bg-surface: #0F1C17;
+  --mc-accent-soft: #065F46;
+  --mc-accent-bright: #6EE7B7;
+  --mc-brand-primary: #34D399;
+  --mc-text-dark: #ECFDF5;
+  --mc-card-white: #1A2922;
+
+  /* Semantic Mapping */
+  --color-bg: #0F1C17;
+  --color-surface: #1A2922;
+  --color-surface-2: #234133;
+  --color-border: #065F46;
+  --color-text: #ECFDF5;
+  --color-text-2: #A7F3D0;
+  --color-muted: #6EE7B7;
+
+  /* Primary */
+  --color-primary: #34D399;
+  --color-primary-hover: #6EE7B7;
+  --color-primary-contrast: #064E3B;
+
+  /* Accent */
+  --color-accent: #6EE7B7;
+
+  /* Semantic - Info */
+  --color-info-bg: #064E3B;
+  --color-info-text: #A7F3D0;
+
+  /* Semantic - Risk & Condition Badges (Dark) */
+  /* LOW Risk / HEALTHY */
+  --color-healthy: #34D399;
+  --color-healthy-bg: #064E3B;
+  --color-healthy-text: #ECFDF5;
+  --color-healthy-border: #6EE7B7;
+
+  /* MEDIUM Risk / FAIR */
+  --color-fair: #FACC15;
+  --color-fair-bg: #3F3012;
+  --color-fair-text: #FEF3C7;
+  --color-fair-border: #FACC15;
+
+  /* HIGH Risk / POOR / CRITICAL */
+  --color-poor: #FB923C;
+  --color-poor-bg: #3F2415;
+  --color-poor-text: #FEE2E2;
+  --color-poor-border: #FB923C;
+
+  --color-critical: #F87171;
+  --color-critical-bg: #3F1C1C;
+  --color-critical-text: #FEE2E2;
+  --color-critical-border: #F87171;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --mc-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ============================================================================
+   UTILITY CLASSES & BASE STYLES
+   ========================================================================== */
+
+html {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Focus Styles - Vibrant botanical highlight */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: var(--focus-ring-shadow);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: var(--focus-ring-shadow);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   COMPONENT TOKENS
+   ========================================================================== */
+
+/* Header */
+.token-header-bg {
+  background-color: var(--color-primary);
+}
+
+.token-header-text {
+  color: var(--color-primary-contrast);
+}
+
+/* Card */
+.token-card-bg {
+  background-color: var(--color-surface);
+}
+
+.token-card-border {
+  border-color: var(--color-border);
+}
+
+.token-card-shadow {
+  box-shadow: var(--shadow-md);
+}
+
+/* Input */
+.token-input-bg {
+  background-color: var(--color-surface);
+}
+
+.token-input-border {
+  border-color: var(--color-border);
+}
+
+.token-input-text {
+  color: var(--color-text);
+}
+
+.token-input-placeholder {
+  color: var(--color-muted);
+}
+
+/* Button - Primary */
+.token-button-primary-bg {
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.token-button-primary-bg:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Button - Secondary */
+.token-button-secondary-bg {
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+/* Text Colors */
+.token-text-primary {
+  color: var(--color-text);
+}
+
+.token-text-secondary {
+  color: var(--color-text-2);
+}
+
+.token-text-muted {
+  color: var(--color-muted);
+}
+
+/* Background Colors */
+.token-bg-surface {
+  background-color: var(--color-surface);
+}
+
+.token-bg-surface-2 {
+  background-color: var(--color-surface-2);
+}
+
+/* Border Colors */
+.token-border-default {
+  border-color: var(--color-border);
+}
+
+/* Condition Badge Utilities - Semantic risk states */
+.token-badge-healthy {
+  background-color: var(--color-healthy-bg);
+  color: var(--color-healthy-text);
+  border: 1px solid var(--color-healthy-border);
+}
+
+.token-badge-fair {
+  background-color: var(--color-fair-bg);
+  color: var(--color-fair-text);
+  border: 1px solid var(--color-fair-border);
+}
+
+.token-badge-poor {
+  background-color: var(--color-poor-bg);
+  color: var(--color-poor-text);
+  border: 1px solid var(--color-poor-border);
+}
+
+.token-badge-critical {
+  background-color: var(--color-critical-bg);
+  color: var(--color-critical-text);
+  border: 1px solid var(--color-critical-border);
+}
+
+/* Info State */
+.token-info-bg {
+  background-color: var(--color-info-bg);
+}
+
+.token-info-text {
+  color: var(--color-info-text);
+}
+
+/* ============================================================================
+   TRANSITION UTILITIES
+   ========================================================================== */
+.token-transition-colors {
+  transition: background-color var(--transition-fast) var(--easing),
+              border-color var(--transition-fast) var(--easing),
+              color var(--transition-fast) var(--easing);
+}
+
+.token-transition-all {
+  transition: all var(--transition-fast) var(--easing);
+}

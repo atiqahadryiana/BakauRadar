@@ -1,228 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  /* MANGROVECARE Design Tokens (systemdesign.md) */
-  --mc-bg-surface: #F0FDF4;
-  --mc-accent-soft: #BBF7D0;
-  --mc-accent-bright: #4ADE80;
-  --mc-brand-primary: #15803D;
-  --mc-text-dark: #052E16;
-  --mc-card-white: #FFFFFF;
-
-  /* Semantic Aliases */
-  --color-bg-mint: var(--mc-bg-surface);
-  --color-accent-soft: var(--mc-accent-soft);
-  --color-primary-bright: var(--mc-accent-bright);
-  --color-primary-forest: var(--mc-brand-primary);
-  --color-text-canopy: var(--mc-text-dark);
-
-  /* Typography */
-  --mc-font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-
-  /* Radii & Shadows */
-  --mc-radius-sm: 6px;
-  --mc-radius-md: 10px;
-  --mc-radius-lg: 14px;
-  --mc-shadow-card: 0 4px 16px rgba(5, 46, 22, 0.06);
-  --mc-shadow-form: 0 4px 12px rgba(5, 46, 22, 0.05);
-}
-
 html, body {
   margin: 0;
   padding: 0;
   height: 100%;
+  font-family: var(--font-family);
 }
 
-body {
-  background: linear-gradient(135deg, rgba(15, 109, 45, 0.85) 0%, rgba(21, 128, 61, 0.80) 100%),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 683"><defs><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="30"/></filter></defs><rect width="1024" height="683" fill="%23166534"/><path d="M0 400 Q256 300 512 350 T1024 320 L1024 683 L0 683 Z" fill="%231B7E4B" opacity="0.3"/><path d="M0 450 Q256 350 512 400 T1024 380 L1024 683 L0 683 Z" fill="%231F9B56" opacity="0.2"/><circle cx="100" cy="200" r="80" fill="%234ADE80" opacity="0.1"/><circle cx="900" cy="150" r="120" fill="%23BBF7D0" opacity="0.08"/></svg>'),
-              linear-gradient(to bottom, rgba(15, 109, 45, 0.70) 0%, rgba(31, 155, 86, 0.75) 100%);
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
-  color: var(--mc-text-dark);
-  font-family: var(--mc-font-family);
-  font-size: 14px;
-  line-height: 1.6;
-  min-height: 100vh;
+/* Apply Poppins to all elements including inputs */
+html, body, input, select, textarea, button {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .font-mono-code {
   font-family: "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Modern Header */
-.bakauradar-header {
-  background: linear-gradient(135deg, #0F6D2D 0%, #15803D 100%);
-  color: white;
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
-
-.bakauradar-header-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.bakauradar-header-leaf {
-  width: 32px;
-  height: 32px;
-  background: linear-gradient(135deg, #4ADE80 0%, #BBF7D0 100%);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
-}
-
-.bakauradar-header-subtitle {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  opacity: 0.9;
-  margin-top: 2px;
-}
-
-.bakauradar-header-actions {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-/* Main Content Layout */
-.bakauradar-container {
-  display: flex;
-  min-height: calc(100vh - 70px);
-  gap: 20px;
-  padding: 20px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.bakauradar-left-panel {
-  flex: 0 0 400px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  padding: 24px;
-  overflow-y: auto;
-  max-height: calc(100vh - 110px);
-}
-
-.bakauradar-right-panel {
-  flex: 1;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  padding: 24px;
-  overflow-y: auto;
-  max-height: calc(100vh - 110px);
-}
-
-/* Alert/Info Banner */
-.bakauradar-alert-banner {
-  background: linear-gradient(135deg, #15803D 0%, #1B7E4B 100%);
-  color: white;
-  padding: 12px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-bottom: 16px;
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-
-.bakauradar-alert-icon {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.bakauradar-alert-title {
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.5px;
-  margin-bottom: 4px;
-}
-
-/* Badge Styles */
-.badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-}
-
-.badge-green {
-  background-color: #BBF7D0;
-  color: #0F6D2D;
-}
-
-.badge-info {
-  background-color: rgba(74, 222, 128, 0.1);
-  color: #15803D;
-  border: 1px solid rgba(74, 222, 128, 0.3);
-}
-
-/* Input & Focus Tokens (systemdesign.md Section 4B) */
-.mc-input {
-  background-color: var(--mc-bg-surface);
-  border: 1px solid var(--mc-accent-soft);
-  border-radius: 8px;
-  color: var(--mc-text-dark);
-  font-family: var(--mc-font-family);
-  font-weight: 400;
-  font-size: 14px;
-  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
-}
-
-.mc-input::placeholder {
-  color: rgba(5, 46, 22, 0.45);
-}
-
-.mc-input:focus {
-  outline: none;
-  background-color: var(--mc-card-white);
-  border: 2px solid var(--mc-accent-bright);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
-}
-
-.mc-input[aria-invalid="true"] {
-  border-color: #EF4444;
-  background-color: #FEF2F2;
-}
-
-.mc-card {
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border: 1px solid var(--mc-accent-soft);
-  border-radius: 12px;
-  box-shadow: var(--mc-shadow-form);
-}
-
-/* Rendered Markdown Report Typography & Tables (systemdesign.md Sections 3 & 4C) */
+/* Rendered Markdown Report Typography & Tables */
 .mangrove-report h3 {
   margin-top: 1.5rem;
   margin-bottom: 0.6rem;
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--mc-brand-primary);
-  border-bottom: 1px solid var(--mc-accent-soft);
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
   padding-bottom: 0.3rem;
 }
 
@@ -232,12 +34,12 @@ body {
   line-height: 1.6;
   font-size: 0.875rem;
   font-weight: 400;
-  color: var(--mc-text-dark);
+  color: var(--color-text);
 }
 
 .mangrove-report strong {
   font-weight: 600;
-  color: var(--mc-text-dark);
+  color: var(--color-text);
 }
 
 .mangrove-report ul {
@@ -257,7 +59,7 @@ body {
   margin-bottom: 0.35rem;
   line-height: 1.6;
   font-size: 0.875rem;
-  color: var(--mc-text-dark);
+  color: var(--color-text);
 }
 
 /* Hide the raw first blockquote in the rendered view when dedicated Compliance Banner is shown */
@@ -268,13 +70,13 @@ body {
 .mangrove-report blockquote {
   margin: 1rem 0 0;
   padding: 0.85rem 1rem;
-  border-left: 4px solid var(--mc-brand-primary);
-  background-color: var(--mc-bg-surface);
-  border-top: 1px solid var(--mc-accent-soft);
-  border-right: 1px solid var(--mc-accent-soft);
-  border-bottom: 1px solid var(--mc-accent-soft);
+  border-left: 4px solid var(--color-primary);
+  background-color: var(--color-info-bg);
+  border-top: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   border-radius: 0 8px 8px 0;
-  color: var(--mc-text-dark);
+  color: var(--color-text);
   font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.5;
@@ -284,7 +86,7 @@ body {
 .mangrove-report blockquote p {
   margin: 0;
   font-size: 0.75rem;
-  color: var(--mc-brand-primary);
+  color: var(--color-primary);
 }
 
 .mangrove-report table {
@@ -292,45 +94,45 @@ body {
   border-collapse: collapse;
   margin: 0.85rem 0 1.15rem;
   font-size: 0.875rem;
-  border: 1px solid var(--mc-accent-soft);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   overflow: hidden;
 }
 
 .mangrove-report thead tr {
-  background-color: var(--mc-brand-primary);
+  background-color: var(--color-primary);
 }
 
 .mangrove-report th {
-  background-color: var(--mc-brand-primary);
-  color: var(--mc-card-white);
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
   font-weight: 500;
   font-size: 0.8125rem;
   letter-spacing: 0.01em;
   text-align: left;
   padding: 0.65rem 0.85rem;
-  border: 1px solid var(--mc-brand-primary);
+  border: 1px solid var(--color-primary);
 }
 
 .mangrove-report tbody tr:nth-child(odd) {
-  background-color: var(--mc-card-white);
+  background-color: var(--color-surface);
 }
 
 .mangrove-report tbody tr:nth-child(even) {
-  background-color: var(--mc-bg-surface);
+  background-color: var(--color-surface-2);
 }
 
 .mangrove-report td {
   padding: 0.65rem 0.85rem;
-  border: 1px solid var(--mc-accent-soft);
+  border: 1px solid var(--color-border);
   vertical-align: top;
   line-height: 1.55;
-  color: var(--mc-text-dark);
+  color: var(--color-text);
 }
 
 .mangrove-report hr {
   margin: 1.25rem 0;
-  border-color: var(--mc-accent-soft);
+  border-color: var(--color-border);
 }
 
 @media (prefers-reduced-motion: reduce) {

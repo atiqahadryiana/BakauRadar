@@ -1,5 +1,5 @@
-import MangroveCareApp from "@/components/MangroveCareApp";
+import HomePageClient from "./page-client"
 
 export default function HomePage() {
-  return <MangroveCareApp />;
+  return <HomePageClient />
 }

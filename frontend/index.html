@@ -1345,12 +1345,14 @@
             }
         }
 
-        async function handleSubmit() {
+        async function handleSubmit(submitEvent) {
             // Show loading state
-            const btn = event.target;
-            const originalText = btn.textContent;
-            btn.textContent = '⏳ Submitting...';
-            btn.disabled = true;
+            const btn = (submitEvent && submitEvent.target) || document.querySelector('#inspection button.btn-primary');
+            const originalText = btn ? btn.textContent : '🚀 Generate Assessment';
+            if (btn) {
+                btn.textContent = '⏳ Submitting...';
+                btn.disabled = true;
+            }
 
             const formData = {
                 // Location
@@ -1435,8 +1437,10 @@
                 console.error('Submit error:', error);
                 alert(`Error submitting assessment: ${error.message}`);
             } finally {
-                btn.textContent = originalText;
-                btn.disabled = false;
+                if (btn) {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
             }
         }
 
