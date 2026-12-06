@@ -9,10 +9,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 interface MeasurementSectionProps {
   title?: string
   measurements: {
-    heightM?: { value: string; onChange: (v: string) => void }
-    diameterCm?: { value: string; onChange: (v: string) => void }
-    canopyArea?: { value: string; onChange: (v: string) => void }
-    rootSpread?: { value: string; onChange: (v: string) => void }
+    heightM?: { value: string; onChange: (v: string | number) => void }
+    diameterCm?: { value: string; onChange: (v: string | number) => void }
+    canopyArea?: { value: string; onChange: (v: string | number) => void }
+    rootSpread?: { value: string; onChange: (v: string | number) => void }
   }
   errors?: {
     heightM?: string
