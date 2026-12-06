@@ -634,9 +634,35 @@ sam deploy --stack-name bakauradar-app \
   aws s3api put-bucket-cors --bucket bakauradar-reports-318095823588 --cors-configuration file://cors.json --region ap-southeast-5
   ```
 
-#### Redeploy / Stack Deletion Cleanup
+#### Redeploy to a New AWS Sandbox / Stack Deletion Cleanup
+
+Configure `~/.aws/config` for AWS SSO sandbox access:
+```ini
+[sso-session sandbox]
+sso_start_url = https://eliteacademy.awsapps.com/start
+sso_region = ap-southeast-1
+sso_registration_scopes = sso:account:access
+
+[profile sandbox]
+sso_session = sandbox
+sso_account_id = YOUR_NEW_ACCOUNT_ID
+sso_role_name = myisb_IsbUsersPS
+region = ap-southeast-5
+output = json
+```
 
 ```bash
+# Authenticate and verify Bedrock + SAM template
+aws sso login --profile sandbox
+aws sts get-caller-identity --profile sandbox
+aws bedrock list-foundation-models --profile sandbox --region ap-southeast-5
+sam validate --lint --template template.yaml
+
+# Deploy to new sandbox (then update API endpoint in frontend/config.js and sync frontend/)
+sam deploy --template-file template.yaml --stack-name bakauradar-app \
+  --resolve-s3 --capabilities CAPABILITY_IAM --region ap-southeast-5 \
+  --profile sandbox --no-confirm-changeset --no-fail-on-empty-changeset
+
 # Empty buckets before deleting stack
 aws s3 rm s3://bakauradar-frontend-318095823588 --recursive --region ap-southeast-5 --profile sandbox
 aws s3 rm s3://bakauradar-reports-318095823588 --recursive --region ap-southeast-5 --profile sandbox
@@ -679,7 +705,9 @@ aws stepfunctions list-executions \
   --state-machine-arn arn:aws:states:ap-southeast-5:318095823588:stateMachine:StepFunction-zBjUtrxEy7Dz \
   --region ap-southeast-5 --profile sandbox
 
-# Tail Lambda CloudWatch logs
+# List Lambda functions & tail CloudWatch logs
+aws lambda list-functions --profile sandbox --region ap-southeast-5 --query "Functions[?contains(FunctionName, 'bakauradar')].FunctionName"
+aws logs tail /aws/lambda/bakauradar-submit --follow --region ap-southeast-5 --profile sandbox
 aws logs tail /aws/lambda/bakauradar-validate --follow --region ap-southeast-5 --profile sandbox
 aws logs tail /aws/lambda/bakauradar-narrate --follow --region ap-southeast-5 --profile sandbox
 
@@ -698,6 +726,8 @@ aws s3 ls s3://bakauradar-reports-318095823588/ --region ap-southeast-5 --profil
 | Map blank / tiles not loading | CDN blocked or mixed HTTP/HTTPS | Verify `cdnjs.cloudflare.com` & `tile.openstreetmap.org` access; disable ad-blockers; use HTTPS |
 | Geolocation denied / timeout | Browser permission blocked or weak indoor GPS | Grant location permission, move outdoors, retry, or click map / enter coordinates manually |
 | CORS error on submit | API Gateway / S3 CORS mismatch | Check `frontend/config.js` endpoint and redeploy CORS config |
+| `"Token has expired"` | Expired AWS SSO session | Run `aws sso login --profile sandbox` |
+| API returns `403` | IAM role / permission issue | Check IAM role permissions and S3 bucket policy in `template.yaml` |
 
 ### 7.5 Cost Estimates & Scaling
 
