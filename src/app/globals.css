@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
 
 html, body {
   margin: 0;
@@ -10,6 +11,36 @@ html, body {
 /* Apply Poppins to all elements including inputs */
 html, body, input, select, textarea, button {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ─── Force white background + black text on all form inputs ─────────────── */
+/* Uses !important to override Tailwind 4 preflight and browser system styles */
+input,
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+input[type="password"],
+select,
+textarea {
+  background-color: #FFFFFF !important;
+  background: #FFFFFF !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+/* Strip Chrome/Safari autofill blue-gray tint */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+input:-webkit-autofill:visited {
+  -webkit-box-shadow: 0 0 0 999px #FFFFFF inset !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #111827 !important;
+  background-color: #FFFFFF !important;
 }
 
 .font-mono-code {
@@ -143,15 +174,70 @@ html, body, input, select, textarea, button {
   }
 }
 
+/* ─── PRINT / SAVE AS PDF ─────────────────────────────────────────────────── */
 @media print {
-  body {
-    background: #FFFFFF;
+  /* Page setup */
+  @page {
+    size: A4 portrait;
+    margin: 15mm 12mm;
   }
-  .no-print {
+
+  /* Strip the mangrove background and all fixed overlays */
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+  }
+  .fixed, [class*="fixed"], [style*="position: fixed"] {
     display: none !important;
   }
+
+  /* Hide all navigation, header, buttons, toggles */
+  header,
+  nav,
+  .no-print,
+  button:not([data-print-keep]),
+  [role="tablist"] {
+    display: none !important;
+  }
+
+  /* Show only the printable report area */
+  #report-printable {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Cards: clean borders, no shadows */
+  #report-printable > div {
+    border: 1px solid #E5E7EB !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    margin-bottom: 12px !important;
+  }
+
+  /* Preserve badge and chip background colors */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Title area */
+  #report-printable h1 {
+    font-size: 20px !important;
+  }
+
+  /* Compliance banner stays green */
+  #report-printable [style*="ECFDF5"],
+  #report-printable [style*="FFFBEB"],
+  #report-printable [style*="FEF2F2"] {
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  /* Legacy mc-card */
   .mc-card {
-    box-shadow: none;
-    border-color: #BBF7D0;
+    box-shadow: none !important;
+    border-color: #E5E7EB !important;
   }
 }

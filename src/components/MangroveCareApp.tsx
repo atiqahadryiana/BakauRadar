@@ -7,13 +7,14 @@ import {
   CheckCircle2,
   FlaskConical,
   Loader2,
-  MapPin,
-  ShieldAlert,
   ChevronDown,
   ChevronUp,
+  ShieldAlert,
 } from "lucide-react";
 import PhotoUpload from "@/components/PhotoUpload";
-import { MANGROVE_TAXONOMY_DB } from "@/lib/mangrovecare/taxonomy";
+import TreeIdInput from "@/components/TreeIdInput";
+import SitePlotSection from "@/components/SitePlotSection";
+import SpeciesCombobox from "@/components/SpeciesCombobox";
 import type {
   AssessmentPipelineResponse,
   RawInspectionInput,
@@ -146,36 +147,37 @@ export default function MangroveCareApp({
     setValidationErrors([]);
 
     try {
-      const res = await fetch("/api/assess", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          inspection: payload,
-          save: true,
-          synthesis: {
-            provider: "auto",
-          },
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        if (res.status === 422 && Array.isArray(data.validation_errors)) {
-          setValidationErrors(data.validation_errors);
+      // Run the full pipeline client-side for immediate results
+      const { runMangroveCarePipeline, ValidationGateError } = await import("@/lib/mangrovecare/pipeline");
+      let result: AssessmentPipelineResponse;
+      try {
+        result = await runMangroveCarePipeline(payload, { provider: "auto" });
+      } catch (err) {
+        if (err instanceof ValidationGateError) {
+          setValidationErrors(err.errors);
           requestAnimationFrame(() => errorSummaryRef.current?.focus());
+          setApiError("Please fix the validation errors above.");
+          return;
         }
-        setApiError(data.error || "Assessment pipeline failed.");
-        return;
+        throw err;
       }
 
-      const typed = data as AssessmentPipelineResponse;
-      
-      // Call the callback to notify parent component
-      if (onAssessmentGenerated && typed.assessment) {
-        onAssessmentGenerated(formData, typed);
+      // Fire-and-forget: persist to backend asynchronously (don't block the UI)
+      const apiBase = process.env.NEXT_PUBLIC_API_ENDPOINT ?? "";
+      if (apiBase) {
+        fetch(`${apiBase}/assessments`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ inspection: payload, save: true, synthesis: { provider: "auto" } }),
+        }).catch(() => {/* ignore persistence errors for demo */});
+      }
+
+      // Surface results immediately
+      if (onAssessmentGenerated && result.assessment) {
+        onAssessmentGenerated(payload, result);
       }
     } catch (err) {
-      setApiError(err instanceof Error ? err.message : "Network error executing assessment.");
+      setApiError(err instanceof Error ? err.message : "Assessment pipeline failed.");
     } finally {
       setLoading(false);
     }
@@ -202,67 +204,52 @@ export default function MangroveCareApp({
   }
 
   // Create input style helper
-  const getInputStyles = (hasError: boolean = false) => ({
+  const getInputStyles = (hasError: boolean = false): React.CSSProperties => ({
+    display: 'block',
     width: '100%',
     height: '44px',
     padding: '0 14px',
     borderRadius: '10px',
     border: `1px solid ${hasError ? '#EF4444' : '#D1D5DB'}`,
     backgroundColor: '#FFFFFF',
-    fontSize: '14px',
-    lineHeight: '1.5',
+    background: '#FFFFFF',
     color: '#111827',
     fontFamily: 'inherit',
-    transition: 'border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1)'
+    fontSize: '14px',
+    lineHeight: '1.5',
+    appearance: 'none' as const,
+    WebkitAppearance: 'none' as const,
+    outline: 'none',
+    boxSizing: 'border-box' as const,
+    transition: 'border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1)',
   });
 
-  const handleInputFocus = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    e.target.style.borderColor = '#10B981';
-    e.target.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.15)';
+  const handleInputFocus = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const t = e.target as HTMLElement;
+    t.style.borderColor = '#10B981';
+    t.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.15)';
   };
 
-  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>, hasError: boolean) => {
+  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>, hasError: boolean) => {
+    const t = e.target as HTMLElement;
     if (!hasError) {
-      e.target.style.borderColor = '#D1D5DB';
-      e.target.style.boxShadow = 'none';
+      t.style.borderColor = '#D1D5DB';
+      t.style.boxShadow = 'none';
     }
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col">
-      {/* Background layers */}
-      <div
-        className="fixed inset-0 z-0"
-        style={{
-          backgroundImage: "url('/BakauBackground.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed",
-          filter: "blur(1px)",
-          pointerEvents: "none",
+    <div>
+      {/* Professional SaaS Card Container */}
+      <div 
+        className="bg-white overflow-hidden"
+        style={{ 
+          borderRadius: '16px',
+          border: '1px solid rgba(0, 0, 0, 0.06)',
+          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08)'
         }}
-        aria-hidden="true"
-      />
-      <div
-        className="fixed inset-0 z-0"
-        style={{ backgroundColor: "rgba(244, 247, 245, 0.45)", pointerEvents: "none" }}
-        aria-hidden="true"
-      />
-      
-      {/* Main content wrapper with z-index */}
-      <div className="relative z-10 flex-1">
-        <div className="mx-auto w-full max-w-[760px] px-4 sm:px-6 py-6">
-          {/* Professional SaaS Card Container */}
-          <div 
-            className="bg-white overflow-hidden"
-            style={{ 
-              borderRadius: '16px',
-              border: '1px solid rgba(0, 0, 0, 0.06)',
-              boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08)'
-            }}
-          >
-            {/* Field Inspection Data Entry Form */}
+      >
+        {/* Field Inspection Data Entry Form */}
             <section aria-label="Field Inspection Data Entry">
               <form onSubmit={handleSubmit} className="p-6 sm:p-8 lg:p-8 space-y-6" style={{ fontFamily: 'inherit' }}>
                 {/* Header Section */}
@@ -436,29 +423,16 @@ export default function MangroveCareApp({
                         <label
                           htmlFor="field-tree_id"
                           className="block mb-1.5"
-                          style={{
-                            fontSize: '13px',
-                            fontWeight: 500,
-                            color: '#374151'
-                          }}
+                          style={{ fontSize: '13px', fontWeight: 500, color: '#374151' }}
                         >
                           Tree ID <span style={{ color: '#EF4444' }}>*</span>
                         </label>
-                        <input
+                        <TreeIdInput
                           id="field-tree_id"
-                          type="text"
-                          placeholder="MNG-001"
                           value={formData.tree_id ?? ""}
-                          onChange={(e) => updateField("tree_id", e.target.value)}
+                          onChange={(full) => updateField("tree_id", full)}
                           onBlur={() => markTouched("tree_id")}
-                          aria-invalid={Boolean(inlineErrors.tree_id)}
-                          aria-describedby={inlineErrors.tree_id ? "error-tree_id" : undefined}
-                          style={{
-                            ...getInputStyles(Boolean(inlineErrors.tree_id)),
-                            fontFamily: 'var(--font-mono)'
-                          }}
-                          onFocus={handleInputFocus}
-                          onBlurCapture={(e) => handleInputBlur(e, Boolean(inlineErrors.tree_id))}
+                          error={Boolean(inlineErrors.tree_id)}
                         />
                         {inlineErrors.tree_id && (
                           <p id="error-tree_id" style={{ marginTop: '6px', fontSize: '12px', color: '#EF4444' }}>
@@ -471,35 +445,17 @@ export default function MangroveCareApp({
                         <label
                           htmlFor="field-species"
                           className="block mb-1.5"
-                          style={{
-                            fontSize: '13px',
-                            fontWeight: 500,
-                            color: '#374151'
-                          }}
+                          style={{ fontSize: '13px', fontWeight: 500, color: '#374151' }}
                         >
                           Species <span style={{ color: '#EF4444' }}>*</span>
                         </label>
-                        <input
+                        <SpeciesCombobox
                           id="field-species"
-                          type="text"
-                          list="mangrove-species-list"
-                          placeholder="Select or enter species"
                           value={formData.species ?? ""}
-                          onChange={(e) => updateField("species", e.target.value)}
+                          onChange={(v) => updateField("species", v)}
                           onBlur={() => markTouched("species")}
-                          aria-invalid={Boolean(inlineErrors.species)}
-                          aria-describedby={inlineErrors.species ? "error-species" : undefined}
-                          style={getInputStyles(Boolean(inlineErrors.species))}
-                          onFocus={handleInputFocus}
-                          onBlurCapture={(e) => handleInputBlur(e, Boolean(inlineErrors.species))}
+                          error={Boolean(inlineErrors.species)}
                         />
-                        <datalist id="mangrove-species-list">
-                          {MANGROVE_TAXONOMY_DB.map((sp) => (
-                            <option key={sp.scientific_name} value={sp.scientific_name}>
-                              {sp.common_name} ({sp.local_name})
-                            </option>
-                          ))}
-                        </datalist>
                         {inlineErrors.species && (
                           <p id="error-species" style={{ marginTop: '6px', fontSize: '12px', color: '#EF4444' }}>
                             {inlineErrors.species}
@@ -509,129 +465,22 @@ export default function MangroveCareApp({
                     </div>
                   </div>
 
-                  {/* Site & Geospatial Context - Collapsible */}
-                  <div className="space-y-4">
-                    <button
-                      type="button"
-                      onClick={() => setSiteContextOpen(!siteContextOpen)}
-                      className="w-full flex items-center justify-between pb-3"
-                      style={{ borderBottom: '1px solid #E5E7EB' }}
-                    >
-                      <div className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4" style={{ color: '#374151' }} aria-hidden="true" />
-                        <h2 
-                          style={{
-                            fontSize: '11px',
-                            fontWeight: 600,
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.05em',
-                            color: '#374151'
-                          }}
-                        >
-                          Site & Plot Context
-                        </h2>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span 
-                          className="px-2.5 py-1"
-                          style={{
-                            borderRadius: '6px',
-                            backgroundColor: '#F3F4F6',
-                            border: '1px solid #D1D5DB',
-                            fontSize: '11px',
-                            fontWeight: 600,
-                            color: '#6B7280'
-                          }}
-                        >
-                          OPTIONAL
-                        </span>
-                        {siteContextOpen ? (
-                          <ChevronUp className="h-4 w-4" style={{ color: '#6B7280' }} />
-                        ) : (
-                          <ChevronDown className="h-4 w-4" style={{ color: '#6B7280' }} />
-                        )}
-                      </div>
-                    </button>
+                  {/* 2. Site & Plot Context */}
+                  <SitePlotSection
+                    siteName={formData.site_name ?? null}
+                    plotCode={formData.plot_code ?? null}
+                    coordinates={formData.coordinates ?? null}
+                    onSiteNameChange={(v) => updateField("site_name", v)}
+                    onPlotCodeChange={(v) => updateField("plot_code", v)}
+                    onCoordinatesChange={(v) => updateField("coordinates", v)}
+                    isOpen={siteContextOpen}
+                    onToggle={() => setSiteContextOpen(!siteContextOpen)}
+                    getInputStyles={getInputStyles}
+                    handleInputFocus={handleInputFocus}
+                    handleInputBlur={handleInputBlur}
+                  />
 
-                    {siteContextOpen && (
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                          <label
-                            htmlFor="field-site_name"
-                            className="block mb-1.5"
-                            style={{
-                              fontSize: '13px',
-                              fontWeight: 500,
-                              color: '#374151'
-                            }}
-                          >
-                            Site / Reserve
-                          </label>
-                          <input
-                            id="field-site_name"
-                            type="text"
-                            placeholder="e.g., Tanjung Piai"
-                            value={formData.site_name ?? ""}
-                            onChange={(e) => updateField("site_name", e.target.value || null)}
-                            style={getInputStyles()}
-                            onFocus={handleInputFocus}
-                            onBlurCapture={(e) => handleInputBlur(e, false)}
-                          />
-                        </div>
-                        <div>
-                          <label
-                            htmlFor="field-plot_code"
-                            className="block mb-1.5"
-                            style={{
-                              fontSize: '13px',
-                              fontWeight: 500,
-                              color: '#374151'
-                            }}
-                          >
-                            Plot / Transect
-                          </label>
-                          <input
-                            id="field-plot_code"
-                            type="text"
-                            placeholder="e.g., PLOT-A2"
-                            value={formData.plot_code ?? ""}
-                            onChange={(e) => updateField("plot_code", e.target.value || null)}
-                            style={getInputStyles()}
-                            onFocus={handleInputFocus}
-                            onBlurCapture={(e) => handleInputBlur(e, false)}
-                          />
-                        </div>
-                        <div>
-                          <label
-                            htmlFor="field-coordinates"
-                            className="block mb-1.5"
-                            style={{
-                              fontSize: '13px',
-                              fontWeight: 500,
-                              color: '#374151'
-                            }}
-                          >
-                            GPS (Lat, Lng)
-                          </label>
-                          <input
-                            id="field-coordinates"
-                            type="text"
-                            placeholder="1.267, 103.511"
-                            value={formData.coordinates ?? ""}
-                            onChange={(e) => updateField("coordinates", e.target.value || null)}
-                            style={{
-                              ...getInputStyles(),
-                              fontFamily: 'var(--font-mono)'
-                            }}
-                            onFocus={handleInputFocus}
-                            onBlurCapture={(e) => handleInputBlur(e, false)}
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* 2. Overall Health Status */}
+                  {/* 3. Overall Health Status */}
                   <div className="space-y-4">
                     <div className="flex items-center justify-between pb-3" style={{ borderBottom: '1px solid #E5E7EB' }}>
                       <h2 
@@ -1175,7 +1024,5 @@ export default function MangroveCareApp({
             </section>
           </div>
         </div>
-      </div>
-    </div>
   );
 }

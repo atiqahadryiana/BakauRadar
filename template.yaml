@@ -8,6 +8,16 @@ Parameters:
     Type: String
     Default: 'anthropic.claude-opus-5'
     Description: 'Bedrock model ID'
+  KiroApiKey:
+    Type: String
+    Default: ''
+    NoEcho: true
+    Description: 'Kiro API key (ksk_...) for headless AI summary'
+  GroqApiKey:
+    Type: String
+    Default: ''
+    NoEcho: true
+    Description: 'Groq API key — fallback if Kiro CLI unavailable'
 
 Globals:
   Function:
@@ -139,6 +149,37 @@ Resources:
       CodeUri: src/render/
       Handler: app.handler
       Role: !GetAtt LambdaRole.Arn
+
+  # AI Summary Lambda (Kiro CLI + Groq fallback)
+  SummaryFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: bakauradar-summary
+      CodeUri: src/summary/
+      Handler: app.handler
+      Runtime: python3.12
+      Timeout: 60
+      MemorySize: 512
+      Role: !GetAtt LambdaRole.Arn
+      Metadata:
+        BuildMethod: makefile
+      Environment:
+        Variables:
+          KIRO_API_KEY: !Ref KiroApiKey
+          GROQ_API_KEY: !Ref GroqApiKey
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BakauRadarApi
+            Path: /summary
+            Method: post
+        OptionsEvent:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BakauRadarApi
+            Path: /summary
+            Method: options
 
   # Submit Lambda (API endpoint)
   SubmitFn:

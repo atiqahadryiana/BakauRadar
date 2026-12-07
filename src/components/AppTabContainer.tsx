@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useCallback } from 'react'
-import { Leaf, Eye, FileText, Download, RotateCcw, Menu, X, ChevronDown } from 'lucide-react'
+import { Leaf, Eye, FileText, Download, RotateCcw, Menu, X } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import MangroveCareApp from '@/components/MangroveCareApp'
 import { PreviewPage } from '@/components/PreviewPage'
@@ -50,15 +50,37 @@ export function AppTabContainer() {
 
   return (
     <div className="min-h-screen token-bg-surface">
+      {/* Global background — visible on all tabs */}
+      <div
+        className="fixed inset-0 z-0 pointer-events-none"
+        style={{
+          backgroundImage: "url('/BakauBackground.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed",
+          filter: "blur(1px)",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="fixed inset-0 z-0 pointer-events-none"
+        style={{ backgroundColor: "rgba(244, 247, 245, 0.55)" }}
+        aria-hidden="true"
+      />
       {/* Header */}
-      <header className="sticky top-0 z-50 token-bg-surface border-b token-border-default token-shadow-md">
+      <header className="no-print sticky top-0 z-50 token-bg-surface border-b token-border-default token-shadow-md">
         <div className="mx-auto max-w-full px-4 sm:px-6 lg:px-8">
           {/* Header Top Row */}
           <div className="flex items-center justify-between h-16">
             {/* Left: Logo & Branding */}
             <div className="flex items-center gap-3 flex-1">
-              <div className="flex items-center justify-center w-10 h-10 token-bg-surface-2 rounded-lg">
-                <Leaf className="w-6 h-6 token-text-primary" />
+              <div className="flex items-center justify-center w-10 h-10 rounded-lg overflow-hidden">
+                <img
+                  src="/BakauRadarLogo.jpeg"
+                  alt="BakauRadar logo"
+                  className="w-10 h-10 object-cover rounded-lg"
+                />
               </div>
               <div className="flex flex-col">
                 <h1 className="text-lg font-semibold token-text-primary">BakauRadar</h1>
@@ -68,25 +90,6 @@ export function AppTabContainer() {
 
             {/* Right: Action Buttons & Theme Toggle */}
             <div className="flex items-center gap-2 sm:gap-3">
-              {/* Inspection Registry Button */}
-              <button 
-                aria-label="Inspection Registry"
-                title="View inspection registry"
-                className={cn(
-                  'flex items-center gap-2 px-3 py-2 h-10 rounded-lg',
-                  'token-bg-surface-2 token-border-default border',
-                  'token-text-primary text-sm font-medium',
-                  'token-transition-colors hover:token-bg-surface',
-                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
-                )}
-              >
-                <ChevronDown className="w-4 h-4" />
-                <span>Registry</span>
-                <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 text-xs font-semibold token-bg-surface token-text-primary rounded-full">
-                  {registryCount}
-                </span>
-              </button>
-
               {/* Reset Form Button */}
               <button 
                 onClick={handleResetForm}
@@ -160,7 +163,7 @@ export function AppTabContainer() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         <div className="mx-auto max-w-[760px] px-4 sm:px-6 py-8">
           <div className="animate-fade-in">
             {activeTab === 'inspection' && (

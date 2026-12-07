@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   title: "BakauRadar — Mangrove Inspection & Preliminary Risk Assessment",
   description:
     "BakauRadar: AI Mangrove Inspection and Preliminary Risk Assessment Prototype implementing schema completeness gates, deterministic ecological rules, and hallucination-guarded synthesis.",
+  icons: {
+    icon: "/BakauRadarLogo.jpeg",
+    apple: "/BakauRadarLogo.jpeg",
+  },
 };
 
 export const viewport: Viewport = {

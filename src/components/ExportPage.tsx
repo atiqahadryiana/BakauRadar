@@ -1,9 +1,7 @@
 'use client'
 
-import React from 'react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Download, Printer, Copy, FileJson } from 'lucide-react'
+import React, { useState } from 'react'
+import { Check, ClipboardList, Copy, Download, FileJson, Printer } from 'lucide-react'
 import type { AssessmentPipelineResponse, RawInspectionInput } from '@/lib/mangrovecare/types'
 
 interface ExportPageProps {
@@ -11,210 +9,214 @@ interface ExportPageProps {
   formData: RawInspectionInput | null
 }
 
-export function ExportPage({ assessment, formData }: ExportPageProps) {
-  const [copied, setCopied] = React.useState(false)
+// ─── Design tokens ────────────────────────────────────────────────────────────
+const card: React.CSSProperties = {
+  background: '#FFFFFF',
+  borderRadius: '16px',
+  border: '1px solid rgba(0,0,0,0.06)',
+  boxShadow: '0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08)',
+  overflow: 'hidden',
+}
 
-  if (!assessment || !formData) {
-    return (
-      <div className="flex items-center justify-center min-h-96 text-gray-500">
-        <p>No assessment data. Please generate an assessment first.</p>
+const cardHeader: React.CSSProperties = {
+  padding: '16px 24px',
+  borderBottom: '1px solid #F3F4F6',
+}
+
+const sectionLabel: React.CSSProperties = {
+  fontSize: '11px',
+  fontWeight: 600,
+  textTransform: 'uppercase' as const,
+  letterSpacing: '0.05em',
+  color: '#374151',
+  margin: 0,
+}
+
+function ActionButton({
+  icon: Icon,
+  label,
+  onClick,
+  primary = false,
+}: {
+  icon: React.ComponentType<{ style?: React.CSSProperties }>
+  label: string
+  onClick: () => void
+  primary?: boolean
+}) {
+  const [hover, setHover] = useState(false)
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        display: 'flex', alignItems: 'center', gap: '10px',
+        width: '100%', padding: '12px 16px',
+        borderRadius: '10px',
+        border: primary ? 'none' : '1px solid #E5E7EB',
+        background: primary
+          ? (hover ? '#059669' : '#10B981')
+          : (hover ? '#F9FAFB' : '#FFFFFF'),
+        color: primary ? '#FFFFFF' : '#374151',
+        fontSize: '14px', fontWeight: 500,
+        cursor: 'pointer',
+        transition: 'all 150ms',
+        fontFamily: 'inherit',
+        textAlign: 'left' as const,
+      }}
+    >
+      <Icon style={{ width: '16px', height: '16px', flexShrink: 0 }} />
+      {label}
+    </button>
+  )
+}
+
+function EmptyState() {
+  return (
+    <div style={{ ...card, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '320px', gap: '12px', textAlign: 'center' }}>
+      <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <ClipboardList style={{ width: '24px', height: '24px', color: '#9CA3AF' }} />
       </div>
+      <p style={{ fontSize: '15px', fontWeight: 600, color: '#374151' }}>Nothing to export yet</p>
+      <p style={{ fontSize: '13px', color: '#9CA3AF', maxWidth: '260px', lineHeight: 1.5 }}>
+        Generate an assessment from the Inspection tab first.
+      </p>
+    </div>
+  )
+}
+
+export function ExportPage({ assessment, formData }: ExportPageProps) {
+  const [copied, setCopied] = useState(false)
+
+  if (!assessment || !formData) return <EmptyState />
+
+  const a = assessment
+  const f = formData
+  const dateStr = new Date().toISOString().split('T')[0]
+  const fileBase = `BakauRadar_${f.tree_id || 'assessment'}_${dateStr}`
+
+  // ── Helpers ────────────────────────────────────────────────────────────────
+  function generateMarkdown() {
+    return `# Mangrove Assessment Report\n\nGenerated: ${new Date().toLocaleString()}\n\n## Tree Information\n\n| Field | Value |\n|-------|-------|\n| Tree ID | ${f.tree_id || '—'} |\n| Species | ${f.species || '—'} |\n| Inspection Date | ${f.inspection_date || '—'} |\n| Inspector | ${f.inspector_name || '—'} |\n| Site | ${f.site_name || '—'} |\n| Plot Code | ${f.plot_code || '—'} |\n\n## Condition\n\n| Field | Value |\n|-------|-------|\n| Tree | ${f.tree_condition || '—'} |\n| Root | ${f.root_condition || '—'} |\n| Leaf | ${f.leaf_condition || '—'} |\n| Soil | ${f.soil_condition || '—'} |\n\n## Assessment\n\n**Classification:** ${a.assessment.assigned_condition || 'N/A'}\n**Risk Level:** ${a.assessment.preliminary_risk || 'N/A'}\n\n## Recommended Actions\n\n${a.rules.recommended_actions?.map((r, i) => `${i + 1}. **${r.category}** — ${r.action}`).join('\n') || 'None'}\n\n## Follow-up\n\n${a.rules.reinspection_interval || '—'}\n\n---\n*Preliminary AI-generated assessment. Field verification required.*\n`
+  }
+
+  function download(content: string, filename: string, type: string) {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([content], { type }))
+    a.download = filename
+    a.click()
+    URL.revokeObjectURL(a.href)
+  }
+
+  function handleDownloadMd() {
+    download(generateMarkdown(), `${fileBase}.md`, 'text/markdown')
+  }
+
+  function handleDownloadJson() {
+    download(
+      JSON.stringify({ formData: f, assessment: a, generated: new Date().toISOString() }, null, 2),
+      `${fileBase}.json`,
+      'application/json'
     )
   }
 
-  const generateMarkdown = () => {
-    return `# Mangrove Assessment Report
-
-Generated: ${new Date().toLocaleString()}
-
-## Tree Information
-
-| Field | Value |
-|-------|-------|
-| Tree ID | ${formData.tree_id || 'Not recorded'} |
-| Species | ${formData.species || 'Not recorded'} |
-| Inspection Date | ${formData.inspection_date || 'Not recorded'} |
-| Inspector | ${formData.inspector_name || 'Not recorded'} |
-| Site Name | ${formData.site_name || 'Not recorded'} |
-
-## Physical Measurements
-
-| Field | Value |
-|-------|-------|
-| Height | ${formData.height_m ? formData.height_m + ' m' : '— m'} |
-| Trunk Diameter | ${formData.trunk_diameter_cm ? formData.trunk_diameter_cm + ' cm' : '— cm'} |
-
-## Condition Assessment
-
-| Field | Value |
-|-------|-------|
-| Tree Condition | ${formData.tree_condition || '—'} |
-| Root Condition | ${formData.root_condition || '—'} |
-| Leaf Condition | ${formData.leaf_condition || '—'} |
-| Soil Condition | ${formData.soil_condition || '—'} |
-
-## Environmental Observations
-
-| Field | Value |
-|-------|-------|
-| Erosion Signs | ${formData.signs_of_erosion || '—'} |
-| Water Condition | ${formData.water_condition || '—'} |
-| Physical Damage | ${formData.physical_damage || '—'} |
-
-## Assessment Results
-
-**Classification:** ${assessment.assessment.assigned_condition || 'N/A'}
-
-**Risk Level:** ${assessment.assessment.preliminary_risk || 'N/A'}
-
-**Completeness:** ${Math.round((assessment.validation.completeness?.supplied_fields.length || 0) / (assessment.validation.completeness?.total_fields || 14) * 100)}%
-
-## Key Findings
-
-${assessment.rules.recommended_actions?.map((a) => `- ${a.action}`).join('\n') || 'No findings'}
-
-## Recommended Actions
-
-${assessment.rules.recommended_actions?.map((a) => `- ${a.action}`).join('\n') || 'No recommendations'}
-
-## Follow-up
-
-${assessment.rules.reinspection_interval || 'No follow-up specified'}
-
----
-
-**Disclaimer:** This is a preliminary assessment generated by AI analysis. Field verification by a qualified environmental officer is required.
-`
-  }
-
-  const handleDownloadMarkdown = () => {
-    const markdown = generateMarkdown()
-    const element = document.createElement('a')
-    const file = new Blob([markdown], { type: 'text/markdown' })
-    element.href = URL.createObjectURL(file)
-    element.download = `assessment-${formData.tree_id || 'report'}-${new Date().toISOString().split('T')[0]}.md`
-    document.body.appendChild(element)
-    element.click()
-    document.body.removeChild(element)
-  }
-
-  const handlePrint = () => {
-    window.print()
-  }
-
-  const handleCopyToClipboard = () => {
-    const markdown = generateMarkdown()
-    navigator.clipboard.writeText(markdown)
+  function handleCopy() {
+    navigator.clipboard.writeText(generateMarkdown())
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const handleDownloadJSON = () => {
-    const data = {
-      formData,
-      assessment,
-      generated: new Date().toISOString(),
-    }
-    const element = document.createElement('a')
-    const file = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
-    element.href = URL.createObjectURL(file)
-    element.download = `assessment-${formData.tree_id || 'report'}-${new Date().toISOString().split('T')[0]}.json`
-    document.body.appendChild(element)
-    element.click()
-    document.body.removeChild(element)
+  const condColor: Record<string, string> = {
+    HEALTHY: '#10B981', FAIR: '#F59E0B', POOR: '#EF4444', CRITICAL: '#DC2626',
+  }
+  const riskColor: Record<string, string> = {
+    LOW: '#10B981', MEDIUM: '#F59E0B', HIGH: '#EF4444',
   }
 
+  // ── Render ─────────────────────────────────────────────────────────────────
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+
+      {/* Title */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Export & Share Assessment</h1>
-        <p className="text-gray-600 mt-2">Download or share your assessment in various formats</p>
+        <h1 style={{ fontSize: '22px', fontWeight: 700, color: '#111827', margin: 0 }}>Export &amp; Share</h1>
+        <p style={{ fontSize: '13px', color: '#6B7280', marginTop: '4px' }}>Download or share your assessment</p>
       </div>
 
-      {/* Action Buttons */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Export Options</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <Button onClick={handleDownloadMarkdown} className="w-full justify-start" variant="outline">
-            <Download className="w-4 h-4 mr-2" />
-            Download Markdown (.md)
-          </Button>
+      {/* Quick summary strip */}
+      <div style={{
+        ...card,
+        padding: '16px 20px',
+        display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap',
+        background: '#F0FDF9', border: '1px solid #D1FAE5',
+      }}>
+        <div style={{ display: 'flex', flex: 1, flexDirection: 'column', minWidth: '140px' }}>
+          <span style={{ fontSize: '12px', color: '#6B7280', marginBottom: '2px' }}>Tree</span>
+          <span style={{ fontSize: '14px', fontWeight: 600, color: '#111827' }}>
+            {f.tree_id} &mdash; <em>{f.species || 'Unknown species'}</em>
+          </span>
+        </div>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          {f.tree_condition && (
+            <span style={{
+              padding: '4px 10px', borderRadius: '999px', fontSize: '12px', fontWeight: 600,
+              background: '#ECFDF5', color: condColor[f.tree_condition] ?? '#374151',
+              border: `1px solid ${condColor[f.tree_condition] ?? '#E5E7EB'}`,
+            }}>
+              {f.tree_condition}
+            </span>
+          )}
+          {a.assessment.preliminary_risk && (
+            <span style={{
+              padding: '4px 10px', borderRadius: '999px', fontSize: '12px', fontWeight: 600,
+              background: '#FFF7ED', color: riskColor[a.assessment.preliminary_risk] ?? '#374151',
+              border: `1px solid ${riskColor[a.assessment.preliminary_risk] ?? '#E5E7EB'}`,
+            }}>
+              {a.assessment.preliminary_risk} RISK
+            </span>
+          )}
+        </div>
+      </div>
 
-          <Button onClick={handleDownloadJSON} className="w-full justify-start" variant="outline">
-            <FileJson className="w-4 h-4 mr-2" />
-            Download JSON Data (.json)
-          </Button>
+      {/* Export buttons */}
+      <div style={card}>
+        <div style={cardHeader}>
+          <p style={sectionLabel}>Export Options</p>
+        </div>
+        <div style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <ActionButton icon={Download} label="Download Markdown (.md)" onClick={handleDownloadMd} primary />
+          <ActionButton icon={FileJson} label="Download JSON Data (.json)" onClick={handleDownloadJson} />
+          <ActionButton icon={Printer} label="Print / Save as PDF" onClick={() => window.print()} />
+          <ActionButton
+            icon={copied ? Check : Copy}
+            label={copied ? 'Copied to clipboard!' : 'Copy Markdown to Clipboard'}
+            onClick={handleCopy}
+          />
+        </div>
+      </div>
 
-          <Button onClick={handlePrint} className="w-full justify-start" variant="outline">
-            <Printer className="w-4 h-4 mr-2" />
-            Print / Save as PDF
-          </Button>
-
-          <Button
-            onClick={handleCopyToClipboard}
-            className="w-full justify-start"
-            variant="outline"
-          >
-            <Copy className="w-4 h-4 mr-2" />
-            {copied ? 'Copied to Clipboard!' : 'Copy to Clipboard'}
-          </Button>
-        </CardContent>
-      </Card>
-
-      {/* File Information */}
-      <Card>
-        <CardHeader>
-          <CardTitle>File Information</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-2 text-sm">
+      {/* File info */}
+      <div style={card}>
+        <div style={cardHeader}>
+          <p style={sectionLabel}>File Information</p>
+        </div>
+        <div style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <div>
-            <p className="text-gray-600">Filename Template</p>
-            <p className="font-mono bg-gray-50 p-2 rounded">
-              assessment-{formData.tree_id || 'MNG-001'}-{new Date().toISOString().split('T')[0]}.md
+            <p style={{ fontSize: '12px', color: '#9CA3AF', margin: '0 0 4px 0' }}>Filename</p>
+            <p style={{ fontFamily: 'var(--font-mono, ui-monospace, monospace)', fontSize: '12px', color: '#374151', background: '#F9FAFB', border: '1px solid #E5E7EB', padding: '8px 12px', borderRadius: '8px', margin: 0 }}>
+              {fileBase}.md
             </p>
           </div>
           <div>
-            <p className="text-gray-600">Generated</p>
-            <p className="font-medium">{new Date().toLocaleString()}</p>
+            <p style={{ fontSize: '12px', color: '#9CA3AF', margin: '0 0 4px 0' }}>Generated</p>
+            <p style={{ fontSize: '13px', fontWeight: 500, color: '#374151', margin: 0 }}>
+              {new Date().toLocaleString()}
+            </p>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
-      {/* Recent Assessments */}
-      {formData.tree_id && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Assessment Summary</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="border-l-4 border-green-500 pl-4 py-2">
-              <p className="font-semibold">{formData.tree_id} - {formData.species || 'Unknown Species'}</p>
-              <p className="text-sm text-gray-600 mt-1">Generated: {new Date().toLocaleString()}</p>
-              <p className="text-sm text-gray-600">
-                Condition: <span className="font-medium">{formData.tree_condition || 'Not recorded'}</span>
-              </p>
-              <p className="text-sm text-gray-600">
-                Risk Level: <span className="font-medium">{assessment.assessment.preliminary_risk || 'Not assessed'}</span>
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Share Instructions */}
-      <Card className="bg-blue-50 border-blue-200">
-        <CardHeader>
-          <CardTitle className="text-blue-900">Sharing Tips</CardTitle>
-        </CardHeader>
-        <CardContent className="text-blue-900 space-y-2 text-sm">
-          <p>• Use Markdown format for GitHub or documentation</p>
-          <p>• Use JSON for data integration with other systems</p>
-          <p>• Print to PDF for official reports</p>
-          <p>• Share assessment link with team members</p>
-        </CardContent>
-      </Card>
     </div>
   )
 }
