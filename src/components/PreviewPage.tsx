@@ -79,7 +79,7 @@ function EmptyState() {
 export function PreviewPage({ assessment }: PreviewPageProps) {
   if (!assessment) return <EmptyState />
 
-  const { assessment: a, rules, validation } = assessment
+  const { assessment: a, validation } = assessment
   const condStyle  = conditionStyles(a.assigned_condition)
   const riskStyle  = riskStyles(a.preliminary_risk)
   const pct = Math.round(
@@ -88,7 +88,7 @@ export function PreviewPage({ assessment }: PreviewPageProps) {
   )
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
 
       {/* Page title */}
       <div>
@@ -97,37 +97,37 @@ export function PreviewPage({ assessment }: PreviewPageProps) {
       </div>
 
       {/* KPI strip */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
 
         {/* Classification */}
-        <div style={{ ...card, padding: '20px', borderLeft: `4px solid ${condStyle.dot}` }}>
+        <div style={{ ...card, padding: '16px', borderLeft: `4px solid ${condStyle.dot}` }}>
           <p style={sectionLabel}><TrendingUp style={{ width: '12px', height: '12px' }} /> Classification</p>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px', marginTop: '6px' }}>
             <span style={{ fontSize: '24px', fontWeight: 700, color: condStyle.text }}>
               {a.assigned_condition ?? 'N/A'}
             </span>
             <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: condStyle.dot, flexShrink: 0 }} />
           </div>
-          <p style={{ fontSize: '12px', color: '#9CA3AF' }}>Current condition status</p>
+          <p style={{ fontSize: '12px', color: '#9CA3AF', margin: 0 }}>Current condition status</p>
         </div>
 
         {/* Risk Level */}
-        <div style={{ ...card, padding: '20px', borderLeft: `4px solid ${riskStyle.border}` }}>
+        <div style={{ ...card, padding: '16px', borderLeft: `4px solid ${riskStyle.border}` }}>
           <p style={sectionLabel}><AlertTriangle style={{ width: '12px', height: '12px' }} /> Risk Level</p>
-          <span style={{ fontSize: '24px', fontWeight: 700, color: riskStyle.text }}>
+          <span style={{ fontSize: '24px', fontWeight: 700, color: riskStyle.text, display: 'block', marginTop: '6px' }}>
             {a.preliminary_risk ?? 'N/A'}
           </span>
-          <p style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '4px' }}>Assessed risk category</p>
+          <p style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '6px', margin: 0 }}>Assessed risk category</p>
         </div>
 
         {/* Completeness */}
-        <div style={{ ...card, padding: '20px', borderLeft: '4px solid #93C5FD' }}>
+        <div style={{ ...card, padding: '16px', borderLeft: '4px solid #93C5FD' }}>
           <p style={sectionLabel}><CheckCircle2 style={{ width: '12px', height: '12px' }} /> Completeness</p>
-          <span style={{ fontSize: '24px', fontWeight: 700, color: '#1D4ED8' }}>{pct}%</span>
-          <div style={{ marginTop: '8px', height: '5px', borderRadius: '99px', background: '#DBEAFE', overflow: 'hidden' }}>
+          <span style={{ fontSize: '24px', fontWeight: 700, color: '#1D4ED8', display: 'block', marginTop: '6px' }}>{pct}%</span>
+          <div style={{ marginTop: '6px', height: '5px', borderRadius: '99px', background: '#DBEAFE', overflow: 'hidden' }}>
             <div style={{ height: '100%', width: `${pct}%`, background: '#3B82F6', borderRadius: '99px', transition: 'width 600ms' }} />
           </div>
-          <p style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '4px' }}>Data entry completion</p>
+          <p style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '4px', margin: 0 }}>Data entry completion</p>
         </div>
       </div>
 
@@ -138,13 +138,13 @@ export function PreviewPage({ assessment }: PreviewPageProps) {
           Key Findings
         </div>
         <div style={divider} />
-        {rules.recommended_actions?.length ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {rules.recommended_actions.slice(0, 5).map((action, i) => (
+        {a.recommended_actions?.length ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {a.recommended_actions.slice(0, 5).map((action, i) => (
               <div key={i} style={{
                 display: 'flex', alignItems: 'flex-start', gap: '10px',
-                padding: '12px 14px', background: '#F0FDF4',
-                borderRadius: '10px', border: '1px solid #D1FAE5',
+                padding: '10px 12px', background: '#F0FDF4',
+                borderRadius: '8px', border: '1px solid #D1FAE5',
               }}>
                 <CheckCircle2 style={{ width: '16px', height: '16px', color: '#10B981', flexShrink: 0, marginTop: '1px' }} />
                 <span style={{ fontSize: '13px', color: '#374151', lineHeight: 1.5 }}>{action.action}</span>
@@ -163,13 +163,13 @@ export function PreviewPage({ assessment }: PreviewPageProps) {
           Recommended Actions
         </div>
         <div style={divider} />
-        {rules.recommended_actions?.length ? (
+        {a.recommended_actions?.length ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
-            {rules.recommended_actions.map((action, i) => (
+            {a.recommended_actions.map((action, i) => (
               <div key={i} style={{
                 display: 'flex', alignItems: 'flex-start', gap: '12px',
-                padding: '12px 0',
-                borderBottom: i < rules.recommended_actions.length - 1 ? '1px solid #F3F4F6' : 'none',
+                padding: '10px 0',
+                borderBottom: i < a.recommended_actions.length - 1 ? '1px solid #F3F4F6' : 'none',
               }}>
                 <span style={{
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
@@ -192,18 +192,18 @@ export function PreviewPage({ assessment }: PreviewPageProps) {
       </div>
 
       {/* Follow-up */}
-      {rules.reinspection_interval && (
+      {a.reinspection_interval && (
         <div style={{
-          ...card, padding: '20px',
+          ...card, padding: '16px',
           background: '#FFFBEB', borderLeft: '4px solid #F59E0B',
           border: '1px solid #FDE68A',
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
             <Clock style={{ width: '16px', height: '16px', color: '#D97706' }} />
             <p style={{ fontSize: '13px', fontWeight: 700, color: '#92400E', margin: 0 }}>Follow-up Required</p>
           </div>
-          <p style={{ fontSize: '14px', fontWeight: 600, color: '#78350F', margin: '0 0 4px 0' }}>
-            {rules.reinspection_interval}
+          <p style={{ fontSize: '14px', fontWeight: 600, color: '#78350F', margin: '0 0 2px 0' }}>
+            {a.reinspection_interval}
           </p>
           <p style={{ fontSize: '12px', color: '#B45309', margin: 0 }}>Schedule the next inspection accordingly</p>
         </div>

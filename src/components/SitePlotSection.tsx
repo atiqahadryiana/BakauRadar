@@ -79,6 +79,36 @@ export default function SitePlotSection({
   const mapRef = useRef<MapPickerHandle>(null);
   const [coordsLatLng, setCoordsLatLng] = useState<LatLng | null>(null);
 
+  // Tracks whether the next siteName prop change was caused by THIS component
+  // (user interacting with its own State/Site controls) vs. an external
+  // source (e.g. loading a sample record, which writes site_name directly
+  // into formData). Only external changes should re-derive state/site below —
+  // otherwise re-deriving on every keystroke would wipe out manually-typed
+  // "Other" site names.
+  const selfInitiatedRef = useRef(false);
+
+  function emitSiteNameChange(v: string | null) {
+    selfInitiatedRef.current = true;
+    onSiteNameChange(v);
+  }
+
+  // Re-sync State/Site/manual-text whenever siteName changes from OUTSIDE
+  // this component (e.g. the "Try a sample" dropdown on the Inspection form).
+  useEffect(() => {
+    if (selfInitiatedRef.current) {
+      selfInitiatedRef.current = false;
+      return;
+    }
+    const { state, site } = parseSiteFromValue(siteName);
+    setSelectedState(state);
+    setSelectedSite(site);
+    if (site && site !== OTHER && !MANGROVE_RESERVES.find((r) => r.name === site)) {
+      setManualSite(site);
+    } else if (!site) {
+      setManualSite("");
+    }
+  }, [siteName]);
+
   const reservesForState = selectedState ? getReservesForState(selectedState) : [];
   const showOther = selectedSite === OTHER;
 
@@ -112,25 +142,25 @@ export default function SitePlotSection({
     setSelectedState(state);
     setSelectedSite(""); // reset site
     setManualSite("");
-    onSiteNameChange(null);
+    emitSiteNameChange(null);
   }
 
   function handleSiteChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const site = e.target.value;
     setSelectedSite(site);
     if (site === OTHER) {
-      onSiteNameChange(manualSite || null);
+      emitSiteNameChange(manualSite || null);
     } else if (site) {
-      onSiteNameChange(site);
+      emitSiteNameChange(site);
     } else {
-      onSiteNameChange(null);
+      emitSiteNameChange(null);
     }
   }
 
   function handleManualSiteChange(e: React.ChangeEvent<HTMLInputElement>) {
     const v = e.target.value;
     setManualSite(v);
-    onSiteNameChange(v || null);
+    emitSiteNameChange(v || null);
   }
 
   function handleCoordinatesChange(raw: string, latLng: LatLng | null) {
@@ -264,7 +294,7 @@ export default function SitePlotSection({
                     const v = e.target.value;
                     setManualSite(v);
                     setSelectedSite(v ? OTHER : "");
-                    onSiteNameChange(v || null);
+                    emitSiteNameChange(v || null);
                   }}
                   onFocus={handleInputFocus}
                   onBlur={(e) => handleInputBlur(e as React.FocusEvent<HTMLInputElement>, false)}

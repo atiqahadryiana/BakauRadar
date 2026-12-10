@@ -1,24 +1,22 @@
 'use client'
 
 import React, { useState, useCallback } from 'react'
-import { Leaf, Eye, FileText, Download, RotateCcw, Menu, X } from 'lucide-react'
+import { Leaf, Eye, FileText, RotateCcw, Menu, X } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import MangroveCareApp from '@/components/MangroveCareApp'
 import { PreviewPage } from '@/components/PreviewPage'
 import { ReportPage } from '@/components/ReportPage'
-import { ExportPage } from '@/components/ExportPage'
 import type { AssessmentPipelineResponse, RawInspectionInput } from '@/lib/mangrovecare/types'
 import { cn } from '@/lib/utils'
 
 const ThemeToggle = dynamic(() => import('@/components/ThemeToggle').then(mod => ({ default: mod.ThemeToggle })), { ssr: false })
 
-type TabId = 'inspection' | 'preview' | 'report' | 'export'
+type TabId = 'inspection' | 'preview' | 'report'
 
 const tabs: Array<{ id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'inspection', label: 'Inspection', icon: Leaf },
   { id: 'preview', label: 'Preview', icon: Eye },
   { id: 'report', label: 'Report', icon: FileText },
-  { id: 'export', label: 'Export & Share', icon: Download },
 ]
 
 export function AppTabContainer() {
@@ -26,7 +24,6 @@ export function AppTabContainer() {
   const [assessment, setAssessment] = useState<AssessmentPipelineResponse | null>(null)
   const [formData, setFormData] = useState<RawInspectionInput | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [registryCount, setRegistryCount] = useState(0)
 
   const handleAssessmentGenerated = useCallback(
     (data: RawInspectionInput, result: AssessmentPipelineResponse) => {
@@ -171,7 +168,6 @@ export function AppTabContainer() {
             )}
             {activeTab === 'preview' && <PreviewPage assessment={assessment} />}
             {activeTab === 'report' && <ReportPage assessment={assessment} formData={formData} />}
-            {activeTab === 'export' && <ExportPage assessment={assessment} formData={formData} />}
           </div>
         </div>
       </main>

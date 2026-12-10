@@ -23,6 +23,83 @@ import type {
 
 const CONDITION_OPTIONS: TreeCondition[] = ["HEALTHY", "FAIR", "POOR", "CRITICAL"];
 
+// Realistic sample records for quick demo/testing — one per condition tier.
+// inspection_date is filled with today's date at load time (see loadSample()).
+const SAMPLE_RECORDS: Record<TreeCondition, Omit<RawInspectionInput, "inspection_date">> = {
+  HEALTHY: {
+    tree_id: "MNG-101",
+    species: "Rhizophora apiculata",
+    height_m: 14,
+    trunk_diameter_cm: 18,
+    tree_condition: "HEALTHY",
+    root_condition: "Dense, well-anchored prop roots with no visible damage",
+    leaf_condition: "Full canopy, deep green foliage, no discoloration",
+    soil_condition: "Firm, well-aerated substrate with normal tidal flushing",
+    water_condition: "Clear, normal salinity, regular tidal exchange",
+    signs_of_erosion: "None observed",
+    physical_damage: "None observed",
+    observations: "Vigorous growth with new leaf flushes; no pest or disease indicators.",
+    inspector_name: "Ahmad Zulkifli",
+    site_name: "Matang Mangrove Forest Reserve",
+    plot_code: "T1-P3",
+    coordinates: "4.83000, 100.63000",
+  },
+  FAIR: {
+    tree_id: "MNG-204",
+    species: "Avicennia marina",
+    height_m: 9,
+    trunk_diameter_cm: 11,
+    tree_condition: "FAIR",
+    root_condition: "Partially exposed pneumatophores, moderate sediment loss",
+    leaf_condition: "Some yellowing on lower leaves, overall canopy intact",
+    soil_condition: "Slightly compacted, minor salinity buildup",
+    water_condition: "Slightly turbid, intermittent tidal flow",
+    signs_of_erosion: "Minor erosion near base",
+    physical_damage: "Small broken branch, non-structural",
+    observations: "Growth appears slowed compared to adjacent trees; recommend monitoring.",
+    inspector_name: "Siti Nurhaliza",
+    site_name: "Kuala Selangor Nature Park Mangrove",
+    plot_code: "T2-P7",
+    coordinates: "3.35000, 101.25000",
+  },
+  POOR: {
+    tree_id: "MNG-317",
+    species: "Sonneratia alba",
+    height_m: 6,
+    trunk_diameter_cm: 9,
+    tree_condition: "POOR",
+    root_condition: "Significant root exposure, multiple broken prop roots",
+    leaf_condition: "Widespread yellowing and leaf drop, sparse canopy",
+    soil_condition: "Eroded substrate, visible scouring around base",
+    water_condition: "Stagnant, elevated turbidity, poor circulation",
+    signs_of_erosion: "Active erosion exposing root collar",
+    physical_damage: "Trunk lean, bark damage on windward side",
+    observations: "Tree showing signs of structural stress; possible storm surge impact.",
+    inspector_name: "Lim Wei Ming",
+    site_name: "Pulau Kukup National Park",
+    plot_code: "T3-P2",
+    coordinates: "1.32000, 103.44000",
+  },
+  CRITICAL: {
+    tree_id: "MNG-452",
+    species: "Rhizophora mucronata",
+    height_m: 4,
+    trunk_diameter_cm: 7,
+    tree_condition: "CRITICAL",
+    root_condition: "Severely exposed and broken root system, tree destabilized",
+    leaf_condition: "Near-total canopy loss, remaining leaves necrotic",
+    soil_condition: "Heavy erosion, substrate washed away at base",
+    water_condition: "Black, anoxic water with strong odor",
+    signs_of_erosion: "Severe scouring, root collar fully exposed",
+    physical_damage: "Trunk split, major structural failure risk",
+    observations: "Tree at imminent risk of toppling; urgent intervention required.",
+    inspector_name: "Nur Aisyah",
+    site_name: "Sungai Pulai Ramsar Mangrove",
+    plot_code: "T4-P5",
+    coordinates: "1.44000, 103.62000",
+  },
+};
+
 const EMPTY_FORM: RawInspectionInput = {
   tree_id: "",
   species: "",
@@ -147,11 +224,24 @@ export default function MangroveCareApp({
     setValidationErrors([]);
 
     try {
-      // Run the full pipeline client-side for immediate results
+      // Run the full pipeline client-side for immediate results.
+      // "auto" alone never reaches an LLM: the server-style env var names
+      // checked inside synthesis.ts (GEMINI_API_KEY / OPENAI_API_KEY) are
+      // never inlined into the browser bundle, so without an explicit
+      // apiKey the pipeline always falls through to the offline rules
+      // engine. Passing the Groq key here (NEXT_PUBLIC_, so it IS inlined
+      // client-side) upgrades synthesis to real LLM reasoning when the key
+      // is configured, with automatic fallback to offline rules if it
+      // fails — never silently swapped, the UI shows which one ran.
       const { runMangroveCarePipeline, ValidationGateError } = await import("@/lib/mangrovecare/pipeline");
+      const groqKey = process.env.NEXT_PUBLIC_GROQ_API_KEY || "";
       let result: AssessmentPipelineResponse;
       try {
-        result = await runMangroveCarePipeline(payload, { provider: "auto" });
+        result = await runMangroveCarePipeline(payload, {
+          provider: groqKey ? "groq" : "offline",
+          apiKey: groqKey,
+          model: "openai/gpt-oss-120b",
+        });
       } catch (err) {
         if (err instanceof ValidationGateError) {
           setValidationErrors(err.errors);
@@ -181,6 +271,19 @@ export default function MangroveCareApp({
     } finally {
       setLoading(false);
     }
+  }
+
+  function loadSample(condition: TreeCondition | "") {
+    if (!condition) return;
+    const sample = SAMPLE_RECORDS[condition];
+    setFormData({
+      ...EMPTY_FORM,
+      ...sample,
+      inspection_date: new Date().toISOString().slice(0, 10),
+    });
+    setValidationErrors([]);
+    setTouchedFields({});
+    setApiError(null);
   }
 
   function handleClearForm() {
@@ -255,19 +358,60 @@ export default function MangroveCareApp({
                 {/* Header Section */}
                 <div className="space-y-4 pb-6 border-b" style={{ borderColor: '#E5E7EB' }}>
                   <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <FlaskConical className="h-5 w-5" style={{ color: '#10B981' }} aria-hidden="true" />
-                      <h1 
-                        className="font-semibold" 
-                        style={{ 
-                          fontSize: '20px', 
-                          lineHeight: '1.5',
-                          color: '#064E3B',
-                          fontWeight: 600
+                    <div className="flex items-center justify-between gap-3 flex-wrap">
+                      <div className="flex items-center gap-2.5">
+                        <FlaskConical className="h-5 w-5" style={{ color: '#10B981' }} aria-hidden="true" />
+                        <h1 
+                          className="font-semibold" 
+                          style={{ 
+                            fontSize: '20px', 
+                            lineHeight: '1.5',
+                            color: '#064E3B',
+                            fontWeight: 600
+                          }}
+                        >
+                          Field Inspection Input
+                        </h1>
+                      </div>
+
+                      {/* Try a Sample — quickly populate the form for demo/testing */}
+                      <label
+                        htmlFor="try-sample-select"
+                        className="flex items-center gap-2"
+                        style={{
+                          borderRadius: '9999px',
+                          border: '1px solid #D1FAE5',
+                          backgroundColor: '#F0FDF9',
+                          padding: '5px 6px 5px 12px',
                         }}
                       >
-                        Field Inspection Input
-                      </h1>
+                        <span style={{ fontSize: '12px', fontWeight: 500, color: '#065F46', whiteSpace: 'nowrap' }}>
+                          Try a sample
+                        </span>
+                        <select
+                          id="try-sample-select"
+                          value=""
+                          onChange={(e) => loadSample(e.target.value as TreeCondition | "")}
+                          style={{
+                            fontSize: '12px',
+                            fontWeight: 600,
+                            color: '#10B981',
+                            backgroundColor: '#FFFFFF',
+                            border: '1px solid #D1FAE5',
+                            borderRadius: '9999px',
+                            padding: '4px 10px',
+                            fontFamily: 'inherit',
+                            cursor: 'pointer',
+                            outline: 'none',
+                          }}
+                        >
+                          <option value="">Select…</option>
+                          <option value="HEALTHY">Healthy</option>
+                          <option value="FAIR">Fair</option>
+                          <option value="POOR">Poor</option>
+                          <option value="CRITICAL">Critical</option>
+                        </select>
+                      </label>
                     </div>
                     <p 
                       className="text-sm"

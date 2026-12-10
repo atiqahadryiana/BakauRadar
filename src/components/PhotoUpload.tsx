@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Upload, Trash2, Image as ImageIcon } from 'lucide-react'
+import { Upload, Trash2, Image as ImageIcon, Sparkles, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface PhotoUploadProps {
@@ -10,6 +10,12 @@ interface PhotoUploadProps {
   maxSizeMB?: number
   className?: string
 }
+
+// Bundled example photo — a real mangrove field photo already shipped with
+// the app (used as the background image), reused here so users can preview
+// the upload/thumbnail/remove flow without needing a real file on hand.
+const EXAMPLE_PHOTO_URL = '/BakauBackground.jpg'
+const EXAMPLE_PHOTO_NAME = 'example-mangrove-field-photo.jpg'
 
 export function PhotoUpload({
   onPhotosChange,
@@ -20,6 +26,7 @@ export function PhotoUpload({
   const [photos, setPhotos] = useState<File[]>([])
   const [previews, setPreviews] = useState<string[]>([])
   const [error, setError] = useState<string>('')
+  const [loadingExample, setLoadingExample] = useState<boolean>(false)
 
   const readFileAsDataUrl = (file: File): Promise<string> =>
     new Promise((resolve, reject) => {
@@ -35,18 +42,16 @@ export function PhotoUpload({
       reader.readAsDataURL(file)
     })
 
-  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files || [])
-    e.target.value = ''
+  // Shared logic: validate + preview + commit a batch of files, used by both
+  // the real file picker and the "Try an example photo" button.
+  const addFiles = async (files: File[]) => {
     setError('')
 
-    // Validate number of files
     if (photos.length + files.length > maxFiles) {
       setError(`Maximum ${maxFiles} photos allowed`)
       return
     }
 
-    // Validate file sizes and types
     const validFiles: File[] = []
     for (const file of files) {
       if (file.size > maxSizeMB * 1024 * 1024) {
@@ -70,6 +75,32 @@ export function PhotoUpload({
       onPhotosChange?.(updatedPhotos)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load photo preview')
+    }
+  }
+
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || [])
+    e.target.value = ''
+    await addFiles(files)
+  }
+
+  const handleUseExamplePhoto = async () => {
+    if (photos.length >= maxFiles) {
+      setError(`Maximum ${maxFiles} photos allowed`)
+      return
+    }
+    setLoadingExample(true)
+    setError('')
+    try {
+      const res = await fetch(EXAMPLE_PHOTO_URL)
+      if (!res.ok) throw new Error('Could not load the example photo')
+      const blob = await res.blob()
+      const file = new File([blob], EXAMPLE_PHOTO_NAME, { type: blob.type || 'image/jpeg' })
+      await addFiles([file])
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load example photo')
+    } finally {
+      setLoadingExample(false)
     }
   }
 
@@ -111,6 +142,26 @@ export function PhotoUpload({
             </p>
           </div>
         </label>
+
+        {/* Example photo — lets users preview the upload flow without a real file */}
+        <button
+          type="button"
+          onClick={handleUseExamplePhoto}
+          disabled={loadingExample || photos.length >= maxFiles}
+          className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+          style={{
+            backgroundColor: '#F0FDF9',
+            border: '1px solid #D1FAE5',
+            color: '#065F46',
+          }}
+        >
+          {loadingExample ? (
+            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          ) : (
+            <Sparkles className="w-3.5 h-3.5" />
+          )}
+          {loadingExample ? 'Loading example…' : 'Try an example photo'}
+        </button>
       </div>
 
       {/* Error Message */}

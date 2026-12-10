@@ -175,23 +175,34 @@ input:-webkit-autofill:visited {
 }
 
 /* ─── PRINT / SAVE AS PDF ─────────────────────────────────────────────────── */
+.print-letterhead { display: none; }
+
 @media print {
-  /* Page setup */
+  /* Page setup — tight margins to maximize usable content height */
   @page {
     size: A4 portrait;
-    margin: 15mm 12mm;
+    margin: 10mm 12mm;
+  }
+
+  /* Force white background everywhere, regardless of dark mode theme vars.
+     Dark mode sets --color-bg / --color-surface to near-black, and the app's
+     wrapper divs (token-bg-surface, etc.) would otherwise render dark in the
+     PDF even though html/body were forced white. */
+  html, body, #__next, main,
+  .token-bg-surface,
+  [class*="token-bg"] {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    background-color: #FFFFFF !important;
+    color: #111827 !important;
   }
 
   /* Strip the mangrove background and all fixed overlays */
-  html, body {
-    background: #FFFFFF !important;
-    background-image: none !important;
-  }
   .fixed, [class*="fixed"], [style*="position: fixed"] {
     display: none !important;
   }
 
-  /* Hide all navigation, header, buttons, toggles */
+  /* Hide all navigation, header, buttons, toggles, and screen-only UI */
   header,
   nav,
   .no-print,
@@ -200,39 +211,110 @@ input:-webkit-autofill:visited {
     display: none !important;
   }
 
-  /* Show only the printable report area */
+  /* Reset page shell padding so the report uses the full printable width */
+  main, main > div {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Printable report container: single sheet of paper, no card shadow/radius */
   #report-printable {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
-    padding: 0 !important;
     margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
   }
 
-  /* Cards: clean borders, no shadows */
-  #report-printable > div {
-    border: 1px solid #E5E7EB !important;
-    box-shadow: none !important;
+  /* Show the print-only letterhead at the top of page 1 */
+  .print-letterhead {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #10B981;
+  }
+  .print-letterhead img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  .print-letterhead .brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #065F46;
+    margin: 0;
+  }
+  .print-letterhead .brand-tagline {
+    font-size: 10px;
+    color: #6B7280;
+    margin: 0;
+  }
+  .print-letterhead .brand-meta {
+    margin-left: auto;
+    text-align: right;
+    font-size: 10px;
+    color: #9CA3AF;
+  }
+
+  /* Keep each section intact on one page where possible */
+  #report-printable section,
+  #report-printable [data-print-section] {
     break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Spacing tuned to fill a single A4 sheet without overflowing to page 2 */
+  .print-header-block {
+    padding: 8px 0 0 0 !important;
+  }
+  .print-letterhead {
+    margin-bottom: 12px !important;
+    padding-bottom: 10px !important;
+  }
+  .print-header-block h1 {
+    margin: 0 !important;
+    font-size: 18px !important;
+  }
+  .print-header-block > p {
+    margin: 3px 0 10px 0 !important;
+    font-size: 11px !important;
+  }
+  .print-header-block [data-print-section] {
+    padding: 13px 0 !important;
+  }
+  .print-compact-section {
+    padding: 14px 24px !important;
+  }
+  .print-compact-heading {
     margin-bottom: 12px !important;
   }
+  .print-compact-grid {
+    gap: 12px !important;
+  }
+  .print-compact-section p {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+  .print-compact-section > div:first-child p {
+    font-size: 11px !important;
+  }
 
-  /* Preserve badge and chip background colors */
+  /* Preserve badge/chip/banner background colors in the PDF */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    color-adjust: exact !important;
   }
 
-  /* Title area */
   #report-printable h1 {
-    font-size: 20px !important;
-  }
-
-  /* Compliance banner stays green */
-  #report-printable [style*="ECFDF5"],
-  #report-printable [style*="FFFBEB"],
-  #report-printable [style*="FEF2F2"] {
-    -webkit-print-color-adjust: exact !important;
+    font-size: 18px !important;
   }
 
   /* Legacy mc-card */
