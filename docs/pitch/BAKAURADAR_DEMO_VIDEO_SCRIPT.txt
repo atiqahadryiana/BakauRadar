@@ -50,11 +50,12 @@ ON SCREEN (Step-by-step clicks):
    - Type "1" into Tree ID -> click outside so it auto-formats to "MNG-001".
    - Click Species -> type "Bakau Minyak" -> select "Rhizophora apiculata".
 2. [0:45 - 1:05] Section "Site & Plot Context":
-   - Select State: "Selangor" -> select Reserve: "Kuala Selangor Nature Park"
-     (show the MapPicker automatically flying to the reserve and populating
-     coordinates!).
+   - Select State: "Perak" -> select Site / Reserve: "Matang Mangrove Forest
+     Reserve" (or use "Try a sample" -> "Fair" for Kuala Selangor Nature Park)
+     and show the MapPicker automatically flying to the reserve and populating
+     coordinates!
    - Point briefly at the GPS button / pin on the MapLibre GL map.
-   - Enter Plot Code: "Plot-A1".
+   - Enter Plot Code: "T1-P3".
 3. [1:05 - 1:25] Section "2. Reported Tree Condition" & "3. Sub-System Observations":
    - Click "FAIR".
    - Fill Root Condition: "Partially exposed roots observed"
@@ -70,17 +71,17 @@ ON SCREEN (Step-by-step clicks):
    - On "Preview" tab: point out the 3 KPI cards (FAIR classification, MEDIUM
      risk, Completeness %), Key Findings, Recommended Actions, and Follow-up
      Required ("Within 3 months").
-   - Click "Report" tab -> show structured sections and click "Generate AI
-     Summary" -> show the narrative output + verification banner.
-   - Click "Export & Share" tab -> click "Download Markdown (.md)" (1 click).
+   - Click "Report" tab -> show "Full Report" (with branded letterhead & "Save
+     as PDF" button) and click "AI Summary" -> "Generate AI Summary" to show
+     the 5-section structured narrative + verification disclaimer.
 
 VOICEOVER (Approx. 170 words / ~85 seconds):
 "Let me walk you through the main workflow from start to finish.
 In the Inspection tab, I enter Tree ID '1'—BakauRadar automatically formats it
 to MNG-001. Next, I search Species by its local Malay name, 'Bakau Minyak', and
-select Rhizophora apiculata. Under Site and Plot Context, I pick Selangor and
-choose Kuala Selangor Nature Park from 153 documented Malaysian mangrove reserves—
-the interactive map immediately flies to the reserve and fills the GPS
+select Rhizophora apiculata. Under Site and Plot Context, I pick Perak and
+choose Matang Mangrove Forest Reserve from 153 documented Malaysian mangrove
+reserves—the interactive map immediately flies to the reserve and fills the GPS
 coordinates.
 
 I select 'FAIR' for Reported Tree Condition, enter 'Partially exposed roots'
@@ -90,9 +91,9 @@ stay blank, and the completeness bar updates live at the top.
 Now I click 'Generate & Save Assessment'. In under a second, BakauRadar runs
 validation and deterministic ecological rules, and takes us to the Preview tab
 showing FAIR condition, MEDIUM risk, key findings, observation-linked actions,
-and a 3-month follow-up interval. In the Report tab, I generate the AI
-narrative summary with the mandatory field-verification banner, and in Export &
-Share, I can download the complete Markdown or JSON report in one click."
+and a 3-month follow-up interval. In the Report tab, I can save the full
+branded report as PDF or switch to AI Summary to generate the 5-section
+narrative with the mandatory field-verification disclaimer."
 
 --------------------------------------------------------------------------------
 TIMEBOX 3 — PROVE REAL-WORLD IMPACT (2:00 – 3:30)  [Clear Impact, Usable]
@@ -101,7 +102,7 @@ indicator (time saved, reduced errors, faster decision-making, etc.).
 --------------------------------------------------------------------------------
 ON SCREEN:
 - Stay on the completed MNG-001 Preview / Report view, or briefly toggle back to
-  Site & Plot Context + Export & Share to visually prove each point.
+  Site & Plot Context + Report (Save as PDF) to visually prove each point.
 
 VOICEOVER (Approx. 175 words / ~85 seconds):
 "Let's look at one real-life scenario: a field officer inspecting tidal-zone
@@ -169,8 +170,8 @@ Goal: Where else at larger scale + 3–6 month plan + impact number + 1-line
 takeaway.
 --------------------------------------------------------------------------------
 ON SCREEN:
-- Show the clean BakauRadar interface (Preview/Report tab or Export tab), steady
-  and readable.
+- Show the clean BakauRadar interface (Preview or Report tab), steady and
+  readable.
 
 VOICEOVER (Approx. 95 words / ~40 seconds):
 "Because BakauRadar is 100% serverless on AWS—using on-demand DynamoDB, Lambda,

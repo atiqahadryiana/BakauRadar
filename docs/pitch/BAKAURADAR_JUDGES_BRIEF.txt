@@ -1,36 +1,40 @@
 ================================================================================
-BAKAURADAR (MANGROVECARE) — HACKATHON / JUDGES SUBMISSION BRIEF
+BAKAURADAR (MANGROVECARE) — COMPLETE PROJECT & JUDGES BRIEF
 ================================================================================
-(Verified & Revamped Directly Against Current Repository Codebase)
+(Verified Against Latest Repository Codebase)
 
 Project Name   : BakauRadar (MANGROVECARE)
 Tagline        : Coastal Ecological Risk Intelligence — AI-Assisted Mangrove
                  Inspection & Preliminary Risk Assessment Platform
-Version        : 0.1.0 (App) / 1.0.1 (AWS Deployment)
+Version        : 0.1.0 (Next.js App) / 1.0.1 (AWS Deployment)
 Repository     : https://github.com/atiqahadryiana/BakauRadar
 Live Website   : http://bakauradar-frontend-318095823588.s3-website.ap-southeast-5.amazonaws.com
 API Endpoint   : https://966z5tiauh.execute-api.ap-southeast-5.amazonaws.com/prod
 AWS Region     : ap-southeast-5 (Singapore) | Stack: bakauradar-app
 
 --------------------------------------------------------------------------------
-1. EXECUTIVE SUMMARY (BASED ON ACTUAL CODEBASE)
+1. EXECUTIVE SUMMARY (LATEST CODEBASE)
 --------------------------------------------------------------------------------
 BakauRadar is a dual-tier, cloud-native mangrove inspection and preliminary risk
 assessment platform designed for Malaysian and Southeast Asian coastal forestry
 teams, environmental officers, researchers, and conservation communities.
 
-The repository ships two tightly aligned layers verified in code:
+The repository ships two aligned layers verified directly in code:
 1. Next.js 15 Static SPA Workbench (next.config.ts -> output: "export", out/):
-   - Guided 4-tab interface (AppTabContainer.tsx: Inspection, Preview, Report,
-     Export & Share) with Light/Dark/System theme switching (ThemeToggle.tsx).
+   - Streamlined 3-tab interface (AppTabContainer.tsx: Inspection, Preview,
+     Report) with Light/Dark/System theme switching (ThemeToggle.tsx) and
+     print-ready letterhead styling.
    - Smart field entry: structured MNG-XXX TreeIdInput, searchable mangrove
-     SpeciesCombobox (Malay local, common & scientific taxonomy), SitePlotSection
-     with 153 documented Malaysian mangrove reserves across 14 states/territories
-     (src/data/mySites.ts), MapLibre GL JS MapPicker (Amazon Location Service +
-     free OpenFreeMap fallback + GPS + Malaysia bounds validation), and client-
-     side 4-layer rule/schema pipeline (src/lib/mangrovecare/*) with async AWS
-     persistence and multi-provider AI Narrative Summary (Groq -> OpenRouter ->
-     Gemini) plus Supabase Storage photo upload (PhotoUpload.tsx).
+     SpeciesCombobox (Malay local, common & scientific taxonomy), collapsible
+     SitePlotSection with 153 documented Malaysian mangrove reserves across 14
+     states/territories (src/data/mySites.ts — e.g. Perak -> Matang Mangrove
+     Forest Reserve, 40,713 ha), MapLibre GL JS MapPicker (Amazon Location
+     Service + free OpenFreeMap fallback + GPS + Malaysia bounds validation),
+     "Try a sample" quick presets (Healthy, Fair, Poor, Critical), and Photo
+     Upload (PhotoUpload.tsx + Supabase Storage).
+   - Client-side 4-layer deterministic pipeline (src/lib/mangrovecare/*) with
+     async AWS persistence (POST /assessments) and structured AI Summary on
+     the Report tab (Groq — openai/gpt-oss-120b) plus 1-click Save as PDF.
 2. AWS Serverless Backend (template.yaml — AWS SAM / CloudFormation):
    - API Gateway REST API -> SubmitFn -> DynamoDB (MangroveAssessments) +
      5-step AWS Step Functions pipeline (ValidateFn -> RulesFn -> NarrateFn
@@ -47,8 +51,9 @@ The repository ships two tightly aligned layers verified in code:
   tidal erosion, and sea-level rise while serving as critical blue-carbon sinks
   and estuarine nurseries.
 - Traditional mangrove field surveys suffer from inconsistent paper forms,
-  misspelled reserve names, missing GPS coordinates, unstandardized condition
-  ratings, and hours of delayed manual report compilation.
+  misspelled reserve names (e.g., variations of Matang Mangrove Forest Reserve
+  or Kuala Selangor), missing GPS coordinates, unstandardized condition ratings,
+  and hours of delayed manual report compilation.
 - BakauRadar addresses this directly for forestry officers (JPSM/FDS/SFC),
   environmental consultants, NGOs, and community monitors by standardizing
   species taxonomy (Rhizophora, Avicennia, Sonneratia, Bruguiera), location
@@ -74,9 +79,11 @@ The repository ships two tightly aligned layers verified in code:
     - AWS backend uses Amazon Bedrock Converse API with forced JSON tool-use
       schema (NARRATIVE_SCHEMA, temperature 0.2, maxTokens 1500) so the LLM
       generates grounded ecological narratives without altering risk levels.
-    - Client workbench adds a resilient multi-provider AI Narrative Summary
-      (Groq Llama 3.3 70B -> OpenRouter Llama 3.1 8B -> Gemini 1.5 Flash) and
-      automatic Deterministic Offline Synthesis fallback.
+    - Next.js Report tab includes an AI Summary panel powered by Groq
+      (openai/gpt-oss-120b) parsed deterministically into 5 sections (Executive
+      Summary, Ecological Observations, Risk Analysis, Priority Actions,
+      Follow-Up Schedule) with explicit AI disclaimer extraction.
+    - Engine also supports Gemini, OpenAI, and Deterministic Offline Synthesis.
   * Layer 4 — Post-Check & Locked Templating (postcheck/app.py & template.ts):
     5-layer PostCheck rejects invented numbers, changed condition/risk levels,
     fabricated unrecorded dates/heights, and banned phrases ("confirmed damage",
@@ -116,16 +123,22 @@ Architected in template.yaml (AWS SAM) and deployed in ap-southeast-5:
 
 [4] EASY TO USE: Could its user use it without help?
 --------------------------------------------------------------------------------
-- Guided 4-Tab Flow (AppTabContainer.tsx):
-    Inspection -> Preview -> Report -> Export & Share
+- Guided 3-Tab Flow (AppTabContainer.tsx):
+    Inspection -> Preview -> Report (Full Report + Save as PDF / AI Summary)
 - Purpose-Built Field Inputs (no raw formatting guesswork):
+  * "Try a sample" Selector: Instant 1-click sample records for Healthy
+                           (Perak - Matang Mangrove Forest Reserve), Fair
+                           (Kuala Selangor Nature Park), Poor (Pulau Kukup),
+                           and Critical (Sungai Pulai Ramsar Mangrove).
   * TreeIdInput.tsx      : Fixed "MNG-" prefix, strips non-digits, auto-pads
                            ("5" -> "MNG-005") on blur, supports smart paste.
   * SpeciesCombobox.tsx  : Search by Malay local name ("Bakau Minyak"), common
                            name ("Tall-Stilt Mangrove"), or scientific name.
-  * SitePlotSection.tsx  : Cascading State -> Reserve dropdown covering 153
-                           Malaysian sites (or manual "Other") that auto-flies
-                           the interactive map and fills GPS coordinates.
+  * SitePlotSection.tsx  : Cascading State -> Site / Reserve dropdown covering
+                           153 Malaysian reserves across 14 states/territories
+                           (e.g., Perak -> Matang Mangrove Forest Reserve) that
+                           auto-flies the interactive map and fills coordinates,
+                           with external sync when loading sample records.
   * MapPicker.tsx        : Click map, drag marker, search place, toggle Street/
                            Satellite, or tap GPS crosshair; validates Malaysia
                            bounds (0.5–7.5 deg N, 99–120 deg E).
@@ -133,21 +146,22 @@ Architected in template.yaml (AWS SAM) and deployed in ap-southeast-5:
                            instant client previews and safe delete buttons.
   * Completeness Bar     : Real-time liveCompleteness pill & progress bar, plus
                            focusable validation error summary with anchor links.
-- Instant Preview & Multi-Format Export:
+- Instant Preview & Branded PDF Export:
   * PreviewPage.tsx displays color-coded KPI cards (Classification, Risk Level,
     Completeness %), Key Findings, numbered Recommended Actions, and Follow-up
     schedule immediately upon submission.
-  * ExportPage.tsx provides 1-click Download Markdown (.md), Download JSON
-    (.json), Print / Save as PDF, and Copy to Clipboard.
+  * ReportPage.tsx switches cleanly between "Full Report" (with branded print
+    letterhead + "Save as PDF") and "AI Summary" (5 numbered ecological sections).
 - Accessibility & Themes:
   * Supports Light, Dark, and System themes (ThemeToggle.tsx + tokens.css) and
-    keyboard-accessible Radix UI / ARIA tablist controls.
+    keyboard-accessible ARIA tablist controls.
 
 [5] CLEAR IMPACT: Did you explain how it helps real people?
 --------------------------------------------------------------------------------
 - Eliminates Manual Entry Friction: Auto-formatted Tree IDs, searchable local
-  species names, 153 pre-geolocated Malaysian mangrove sites, and 1-click GPS
-  save field inspectors minutes per tree and eliminate location typos.
+  species names, 153 pre-geolocated Malaysian mangrove sites (like Perak's
+  40,713-ha Matang Mangrove Forest Reserve), and 1-click GPS save field
+  inspectors minutes per tree and eliminate location typos.
 - Instant Actionable Triage: Converts raw multi-system observations into clear
   HEALTHY/FAIR/POOR/CRITICAL and LOW/MEDIUM/HIGH decisions with concrete
   mitigation actions (e.g., coir logs, silt traps, drainage assessment,
@@ -185,7 +199,7 @@ Architected in template.yaml (AWS SAM) and deployed in ap-southeast-5:
 - Multi-Backend & Zero-Lock-In Architecture:
   * Mapping works with Amazon Location Service for enterprise SLA or falls
     back seamlessly to free OpenFreeMap / OpenStreetMap tiles.
-  * AI synthesis supports Amazon Bedrock (AWS backend), Groq, OpenRouter,
+  * AI synthesis supports Amazon Bedrock (AWS backend), Groq (GPT-OSS 120B),
     Gemini, OpenAI, and deterministic offline synthesis.
   * Photo storage uses Supabase Storage (bakauradar-photos) cleanly isolated
     behind graceful env guards (src/lib/supabase.ts).
@@ -216,8 +230,9 @@ PRIMARY SDGs:
 2. SDG 15 — Life on Land
    - Targets 15.1, 15.2 & 15.5: Supports sustainable management, restoration,
      and biodiversity conservation across 153 documented Malaysian mangrove
-     reserves (JPSM, FDS, SFC, Ramsar sites) and key mangrove genera
-     (Rhizophora, Avicennia, Sonneratia, Bruguiera).
+     reserves (JPSM, FDS, SFC, Ramsar sites — including Matang Mangrove Forest
+     Reserve in Perak) and key mangrove genera (Rhizophora, Avicennia,
+     Sonneratia, Bruguiera).
 
 3. SDG 14 — Life Below Water
    - Targets 14.2 & 14.5: Protects estuarine and coastal mangrove habitats that
@@ -236,8 +251,8 @@ SECONDARY / SUPPORTING SDGs:
 
 6. SDG 17 — Partnerships for the Goals
    - Targets 17.6 & 17.16: Standardizes ecological inspection records in open
-     Markdown, JSON, and CSV formats to bridge forestry departments, NGOs,
-     universities, and community citizen-science teams.
+     Markdown, JSON, CSV, and print-PDF formats to bridge forestry departments,
+     NGOs, universities, and community citizen-science teams.
 
 --------------------------------------------------------------------------------
 4. COMPLETE TECH STACK USED (VERIFIED IN REPOSITORY)
@@ -269,19 +284,20 @@ B. Next.js Static SPA Workbench (package.json, next.config.ts, src/)
                                    tailwind-merge, lucide-react, @fontsource/poppins
    - Theme System                : Light / Dark / System theme provider & script
                                    (src/lib/theme.tsx, ThemeToggle.tsx, ThemeScript.tsx)
-   - Markdown & Report Display   : react-markdown (^10.1.0), remark-gfm (^4.0.1)
-   - Client AI Narrative Chain   : groq-sdk (^1.6.0) / fetch fallback across
-                                   Groq (llama-3.3-70b-versatile), OpenRouter
-                                   (llama-3.1-8b-instruct:free), and Google Gemini
-                                   (gemini-1.5-flash / gemini-2.5-flash), plus
-                                   OpenAI & Deterministic Offline Synthesis
+   - Markdown & PDF Output       : react-markdown (^10.1.0), remark-gfm (^4.0.1),
+                                   window.print() branded letterhead PDF export
+   - Client AI Narrative         : Groq API (openai/gpt-oss-120b with structural
+                                   5-section parser in ReportPage.tsx), plus
+                                   Gemini / OpenAI / Deterministic Offline
+                                   Synthesis in src/lib/mangrovecare/synthesis.ts
 
 C. Interactive Mapping, Site Database & Static Field Client
    - Next.js Interactive Map     : MapLibre GL JS (maplibre-gl ^4.7.1) + Amazon
                                    Location Service + OpenFreeMap free fallback
                                    + HTML5 Geolocation API
    - Malaysian Reserve Database  : src/data/mySites.ts (153 mangrove reserves across
-                                   14 states/territories with GPS & hectares)
+                                   14 states/territories with GPS & hectares,
+                                   e.g., Perak — Matang Mangrove Forest Reserve)
    - Static S3 HTML Field Client : frontend/index.html + frontend/config.js using
                                    HTML5/CSS3/ES6+, Leaflet.js 1.9.4, OpenStreetMap
                                    tiles, and native HTML5 Geolocation
@@ -298,7 +314,8 @@ E. Testing, Build & DevOps
    - TypeScript / Node Tests     : node --experimental-strip-types --test
                                    (src/lib/mangrovecare/__tests__/*.test.ts — 6/6)
    - Build & Type Checking       : tsc --noEmit, next build (static export), AWS SAM
+   - Version Control             : Git & GitHub (atiqahadryiana/BakauRadar)
 
 ================================================================================
-END OF JUDGES SUBMISSION BRIEF
+END OF COMPLETE PROJECT & JUDGES BRIEF
 ================================================================================
