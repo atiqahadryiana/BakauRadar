@@ -10,54 +10,20 @@ import {
   TrendingUp,
 } from 'lucide-react'
 import type { AssessmentPipelineResponse } from '@/lib/mangrovecare/types'
+import {
+  conditionStyles,
+  previewCardStyle as card,
+  previewSectionLabelStyle as sectionLabel,
+  riskStyles,
+} from './reportStyles'
 
 interface PreviewPageProps {
   assessment: AssessmentPipelineResponse | null
 }
 
-// ─── Design tokens (matches Inspection form) ─────────────────────────────────
-const card: React.CSSProperties = {
-  background: '#FFFFFF',
-  borderRadius: '16px',
-  border: '1px solid rgba(0,0,0,0.06)',
-  boxShadow: '0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08)',
-  padding: '24px',
-}
-
-const sectionLabel: React.CSSProperties = {
-  fontSize: '11px',
-  fontWeight: 600,
-  textTransform: 'uppercase' as const,
-  letterSpacing: '0.05em',
-  color: '#6B7280',
-  marginBottom: '16px',
-  display: 'flex',
-  alignItems: 'center',
-  gap: '6px',
-}
-
 const divider: React.CSSProperties = {
   borderBottom: '1px solid #F3F4F6',
   margin: '0 0 20px 0',
-}
-
-function conditionStyles(c?: string): { bg: string; text: string; border: string; dot: string } {
-  switch (c?.toUpperCase()) {
-    case 'HEALTHY': return { bg: '#ECFDF5', text: '#065F46', border: '#6EE7B7', dot: '#10B981' }
-    case 'FAIR':    return { bg: '#FFFBEB', text: '#92400E', border: '#FCD34D', dot: '#F59E0B' }
-    case 'POOR':    return { bg: '#FFF7ED', text: '#9A3412', border: '#FCA5A5', dot: '#EF4444' }
-    case 'CRITICAL':return { bg: '#FEF2F2', text: '#991B1B', border: '#FCA5A5', dot: '#DC2626' }
-    default:        return { bg: '#F9FAFB', text: '#374151', border: '#E5E7EB', dot: '#9CA3AF' }
-  }
-}
-
-function riskStyles(r?: string): { bg: string; text: string; border: string } {
-  switch (r?.toUpperCase()) {
-    case 'LOW':    return { bg: '#ECFDF5', text: '#065F46', border: '#6EE7B7' }
-    case 'MEDIUM': return { bg: '#FFFBEB', text: '#92400E', border: '#FCD34D' }
-    case 'HIGH':   return { bg: '#FEF2F2', text: '#991B1B', border: '#FCA5A5' }
-    default:       return { bg: '#F9FAFB', text: '#374151', border: '#E5E7EB' }
-  }
 }
 
 // ─── Empty state ─────────────────────────────────────────────────────────────
