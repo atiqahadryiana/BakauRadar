@@ -2,7 +2,11 @@
 # Deterministic condition classification, risk assessment, and action recommendation
 
 import re
-from common.constants import SCALES, LEVELS, RISK_LEVELS, PEST_KEYWORDS
+import sys
+import os
+# Add parent directory (lambdas/) to path so we can import shared
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from shared.constants import SCALES, LEVELS, RISK_LEVELS, PEST_KEYWORDS
 
 
 def sev(d, k):

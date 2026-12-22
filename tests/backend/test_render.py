@@ -3,10 +3,10 @@
 import sys
 import os
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "backend", "lambdas"))
 
 from render.app import handler as render_handler, fallback_narrative
-from common.constants import MANDATORY_LABEL, MANDATORY_STATEMENT
+from shared.constants import MANDATORY_LABEL, MANDATORY_STATEMENT
 import pytest
 
 

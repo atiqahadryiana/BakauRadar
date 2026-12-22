@@ -4,13 +4,13 @@
 import sys
 import os
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend", "lambdas"))
 
 from validate.app import handler as validate_handler
 from rules.app import handler as rules_handler
 from postcheck.app import handler as postcheck_handler
 from render.app import handler as render_handler
-from common.constants import MANDATORY_LABEL, MANDATORY_STATEMENT
+from shared.constants import MANDATORY_LABEL, MANDATORY_STATEMENT
 import pytest
 
 
