@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import "@/styles/tokens.css";
-import { ThemeProvider } from "@/lib/theme";
-import { ThemeScript } from "@/components/ThemeScript";
+import { ThemeProvider } from "@/lib/theme/ThemeProvider";
+import { ThemeScript } from "@/components/layout/ThemeScript";
 
 const poppins = Poppins({
   weight: ['400', '500', '600', '700'],

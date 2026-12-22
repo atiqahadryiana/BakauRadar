@@ -3,13 +3,13 @@
 import React, { useState, useCallback } from 'react'
 import { Leaf, Eye, FileText, RotateCcw, Menu, X } from 'lucide-react'
 import dynamic from 'next/dynamic'
-import MangroveCareApp from '@/components/common/MangroveCareApp'
+import InspectionForm from '@/components/inspection/InspectionForm'
 import { PreviewPage } from '@/components/report/PreviewPage'
 import { ReportPage } from '@/components/report/ReportPage'
 import type { AssessmentPipelineResponse, RawInspectionInput } from '@/lib/mangrovecare/types'
 import { cn } from '@/lib/utils'
 
-const ThemeToggle = dynamic(() => import('@/components/ThemeToggle').then(mod => ({ default: mod.ThemeToggle })), { ssr: false })
+const ThemeToggle = dynamic(() => import('@/components/layout/ThemeToggle').then(mod => ({ default: mod.ThemeToggle })), { ssr: false })
 
 type TabId = 'inspection' | 'preview' | 'report'
 
@@ -165,7 +165,7 @@ export function AppTabContainer() {
         <div className="mx-auto max-w-full sm:max-w-[760px] lg:max-w-[900px] px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div className="animate-fade-in">
             {activeTab === 'inspection' && (
-              <MangroveCareApp onAssessmentGenerated={handleAssessmentGenerated} />
+              <InspectionForm onAssessmentGenerated={handleAssessmentGenerated} />
             )}
             {activeTab === 'preview' && <PreviewPage assessment={assessment} />}
             {activeTab === 'report' && <ReportPage assessment={assessment} formData={formData} />}

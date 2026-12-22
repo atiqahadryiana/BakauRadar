@@ -11,10 +11,10 @@ import {
   ChevronUp,
   ShieldAlert,
 } from "lucide-react";
-import PhotoUpload from "@/components/PhotoUpload";
-import TreeIdInput from "@/components/TreeIdInput";
-import SitePlotSection from "@/components/SitePlotSection";
-import SpeciesCombobox from "@/components/SpeciesCombobox";
+import PhotoUpload from "@/components/inspection/PhotoUpload";
+import TreeIdInput from "@/components/inspection/TreeIdInput";
+import SitePlotSection from "@/components/inspection/SitePlotSection";
+import SpeciesCombobox from "@/components/inspection/SpeciesCombobox";
 import type {
   AssessmentPipelineResponse,
   RawInspectionInput,
@@ -177,7 +177,7 @@ function computeLiveCompleteness(data: RawInspectionInput): {
   };
 }
 
-export default function MangroveCareApp({
+export default function InspectionForm({
   onAssessmentGenerated,
 }: {
   onAssessmentGenerated?: (formData: RawInspectionInput, result: AssessmentPipelineResponse) => void
