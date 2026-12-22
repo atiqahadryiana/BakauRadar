@@ -3,11 +3,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { ChevronDown, ChevronUp, MapPin } from "lucide-react";
-import { MY_STATES, MANGROVE_RESERVES, getReservesForState, getStateConfig } from "@/data/mySites";
-import type { LatLng, FlyTarget, MapPickerHandle } from "@/components/MapPicker";
+import { MY_STATES, MANGROVE_RESERVES, getReservesForState, getStateConfig } from "@/data/malaysiaSites";
+import type { LatLng, FlyTarget, MapPickerHandle } from "@/components/inspection/MapPicker";
 
 // Dynamic-import MapPicker so maplibre-gl is never bundled server-side
-const MapPicker = dynamic(() => import("@/components/MapPicker"), {
+const MapPicker = dynamic(() => import("@/components/inspection/MapPicker"), {
   ssr: false,
   loading: () => (
     <div style={{

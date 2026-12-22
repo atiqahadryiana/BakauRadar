@@ -3,13 +3,13 @@
 import React, { useState, useCallback } from 'react'
 import { Leaf, Eye, FileText, RotateCcw, Menu, X } from 'lucide-react'
 import dynamic from 'next/dynamic'
-import MangroveCareApp from '@/components/MangroveCareApp'
-import { PreviewPage } from '@/components/PreviewPage'
-import { ReportPage } from '@/components/ReportPage'
+import InspectionForm from '@/components/inspection/InspectionForm'
+import { PreviewPage } from '@/components/report/PreviewPage'
+import { ReportPage } from '@/components/report/ReportPage'
 import type { AssessmentPipelineResponse, RawInspectionInput } from '@/lib/mangrovecare/types'
 import { cn } from '@/lib/utils'
 
-const ThemeToggle = dynamic(() => import('@/components/ThemeToggle').then(mod => ({ default: mod.ThemeToggle })), { ssr: false })
+const ThemeToggle = dynamic(() => import('@/components/layout/ThemeToggle').then(mod => ({ default: mod.ThemeToggle })), { ssr: false })
 
 type TabId = 'inspection' | 'preview' | 'report'
 
@@ -67,40 +67,41 @@ export function AppTabContainer() {
       />
       {/* Header */}
       <header className="no-print sticky top-0 z-50 token-bg-surface border-b token-border-default token-shadow-md">
-        <div className="mx-auto max-w-full px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-full sm:max-w-[760px] lg:max-w-[900px] px-4 sm:px-6 lg:px-8">
           {/* Header Top Row */}
           <div className="flex items-center justify-between h-16">
-            {/* Left: Logo & Branding */}
-            <div className="flex items-center gap-3 flex-1">
-              <div className="flex items-center justify-center w-10 h-10 rounded-lg overflow-hidden">
+            {/* Left: Logo & Branding — responsive text and spacing */}
+            <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+              <div className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg overflow-hidden flex-shrink-0">
                 <img
                   src="/BakauRadarLogo.jpeg"
                   alt="BakauRadar logo"
-                  className="w-10 h-10 object-cover rounded-lg"
+                  className="w-full h-full object-cover rounded-lg"
                 />
               </div>
-              <div className="flex flex-col">
-                <h1 className="text-lg font-semibold token-text-primary">BakauRadar</h1>
-                <p className="text-xs token-text-muted">Coastal Ecological Risk Intelligence</p>
+              <div className="flex flex-col min-w-0">
+                <h1 className="text-base sm:text-lg font-semibold token-text-primary truncate">BakauRadar</h1>
+                <p className="text-xs token-text-muted truncate">Coastal Ecological Risk Intelligence</p>
               </div>
             </div>
 
             {/* Right: Action Buttons & Theme Toggle */}
             <div className="flex items-center gap-2 sm:gap-3">
-              {/* Reset Form Button */}
+              {/* Reset Form Button — responsive label hiding */}
               <button 
                 onClick={handleResetForm}
                 aria-label="Reset form"
                 title="Clear form and start new assessment"
                 className={cn(
-                  'flex items-center gap-2 px-3 py-2 h-10 rounded-lg',
-                  'bg-[var(--color-primary)] text-[var(--color-primary-contrast)] text-sm font-medium',
+                  'flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 h-10 rounded-lg',
+                  'bg-[var(--color-primary)] text-[var(--color-primary-contrast)] text-xs sm:text-sm font-medium',
                   'token-transition-colors hover:bg-[var(--color-primary-hover)]',
-                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                  'flex-shrink-0'
                 )}
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Reset</span>
+                <span className="hidden sm:inline">Reset</span>
               </button>
 
               {/* Theme Toggle */}
@@ -122,7 +123,7 @@ export function AppTabContainer() {
             </div>
           </div>
 
-          {/* Tab Navigation */}
+          {/* Tab Navigation — responsive layout with horizontal scroll on mobile */}
           <nav 
             role="tablist"
             className={cn(
@@ -141,8 +142,8 @@ export function AppTabContainer() {
                   aria-selected={isActive}
                   aria-label={`${tab.label} tab`}
                   className={cn(
-                    'flex items-center gap-2 px-4 py-3 text-sm font-medium',
-                    'whitespace-nowrap',
+                    'flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-medium',
+                    'whitespace-nowrap flex-shrink-0',
                     'token-transition-colors',
                     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                     isActive
@@ -159,12 +160,12 @@ export function AppTabContainer() {
         </div>
       </header>
 
-      {/* Main Content */}
+      {/* Main Content — responsive max-width and padding */}
       <main className="flex-1 relative z-10">
-        <div className="mx-auto max-w-[760px] px-4 sm:px-6 py-8">
+        <div className="mx-auto max-w-full sm:max-w-[760px] lg:max-w-[900px] px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div className="animate-fade-in">
             {activeTab === 'inspection' && (
-              <MangroveCareApp onAssessmentGenerated={handleAssessmentGenerated} />
+              <InspectionForm onAssessmentGenerated={handleAssessmentGenerated} />
             )}
             {activeTab === 'preview' && <PreviewPage assessment={assessment} />}
             {activeTab === 'report' && <ReportPage assessment={assessment} formData={formData} />}

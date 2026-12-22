@@ -22,14 +22,22 @@ import React, {
   useState,
 } from "react";
 import { Crosshair, Layers, MapPin, Navigation, Search } from "lucide-react";
+import {
+  ALS_API_KEY,
+  ALS_MAP,
+  ALS_PLACE_IDX,
+  ALS_REGION,
+  formatCoord,
+  isValidMalaysiaCoord,
+  mapStyleUrl,
+  parseCoord,
+  satStyleUrl,
+} from "@/lib/geo/coordinates";
+import type { LatLng } from "@/lib/geo/coordinates";
+
+export type { LatLng };
 
 // ─── Types ──────────────────────────────────────────────────────────────────
-
-export interface LatLng {
-  lat: number;
-  lng: number;
-  accuracyM?: number;
-}
 
 export interface FlyTarget {
   lat: number;
@@ -48,54 +56,6 @@ interface MapPickerProps {
   /** When this prop changes (new object reference), the map flies to it */
   flyToTarget?: FlyTarget | null;
   disabled?: boolean;
-}
-
-// ─── Malaysia bounds ─────────────────────────────────────────────────────────
-const MY_BOUNDS = { latMin: 0.5, latMax: 7.5, lngMin: 99, lngMax: 120 };
-
-function isValidMalaysiaCoord(lat: number, lng: number): boolean {
-  return (
-    lat >= MY_BOUNDS.latMin && lat <= MY_BOUNDS.latMax &&
-    lng >= MY_BOUNDS.lngMin && lng <= MY_BOUNDS.lngMax
-  );
-}
-
-function parseCoord(raw: string): LatLng | null {
-  const parts = raw.split(",").map((s) => s.trim());
-  if (parts.length !== 2) return null;
-  const lat = parseFloat(parts[0]);
-  const lng = parseFloat(parts[1]);
-  if (isNaN(lat) || isNaN(lng)) return null;
-  return { lat, lng };
-}
-
-function formatCoord(lat: number, lng: number): string {
-  return `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-}
-
-// ─── Env config ──────────────────────────────────────────────────────────────
-const ALS_REGION    = process.env.NEXT_PUBLIC_AWS_REGION ?? "ap-southeast-5";
-const ALS_MAP       = process.env.NEXT_PUBLIC_ALS_MAP_NAME ?? "";
-const ALS_SAT_MAP   = process.env.NEXT_PUBLIC_ALS_SAT_MAP_NAME ?? "";
-const ALS_API_KEY   = process.env.NEXT_PUBLIC_ALS_API_KEY ?? "";
-const ALS_PLACE_IDX = process.env.NEXT_PUBLIC_ALS_PLACE_INDEX ?? "";
-
-// Free fallback tiles — no API key required (OpenFreeMap)
-const FALLBACK_STYLE     = "https://tiles.openfreemap.org/styles/liberty";
-const FALLBACK_SAT_STYLE = "https://tiles.openfreemap.org/styles/bright";
-
-function mapStyleUrl(mapName: string) {
-  if (ALS_API_KEY && mapName) {
-    return `https://maps.geo.${ALS_REGION}.amazonaws.com/maps/v0/maps/${mapName}/style-descriptor?key=${ALS_API_KEY}`;
-  }
-  return FALLBACK_STYLE;
-}
-
-function satStyleUrl() {
-  if (ALS_API_KEY && ALS_SAT_MAP) {
-    return `https://maps.geo.${ALS_REGION}.amazonaws.com/maps/v0/maps/${ALS_SAT_MAP}/style-descriptor?key=${ALS_API_KEY}`;
-  }
-  return FALLBACK_SAT_STYLE;
 }
 
 // Map always available — uses free tiles when ALS creds not configured
