@@ -8,11 +8,29 @@ import boto3
 from datetime import date
 from common.constants import MANDATORY_LABEL, MANDATORY_STATEMENT
 
-ddb = boto3.resource('dynamodb')
-s3 = boto3.client('s3')
+_ddb = None
+_s3 = None
 
 TABLE = os.environ.get('TABLE', 'MangroveAssessments')
 BUCKET = os.environ.get('BUCKET', 'bakauradar-reports-318095823588')
+
+
+def _get_region():
+    return os.environ.get('AWS_REGION') or os.environ.get('AWS_DEFAULT_REGION') or 'ap-southeast-5'
+
+
+def _get_ddb():
+    global _ddb
+    if _ddb is None:
+        _ddb = boto3.resource('dynamodb', region_name=_get_region())
+    return _ddb
+
+
+def _get_s3():
+    global _s3
+    if _s3 is None:
+        _s3 = boto3.client('s3', region_name=_get_region())
+    return _s3
 
 
 def fallback_narrative(event):
@@ -361,35 +379,36 @@ def handler(event, _ctx):
     assessment_id = event.get("assessment_id")
     status = "COMPLETED" if use_ai else "COMPLETED_FALLBACK"
 
-    # Store to DynamoDB
-    try:
-        table = ddb.Table(TABLE)
-        table.update_item(
-            Key={'assessment_id': assessment_id},
-            UpdateExpression='SET #status = :status, report_markdown = :report, used_ai = :ai',
-            ExpressionAttributeNames={
-                '#status': 'status',
-            },
-            ExpressionAttributeValues={
-                ':status': status,
-                ':report': markdown,
-                ':ai': use_ai,
-            }
-        )
-    except Exception as e:
-        print(f"Warning: Could not update DynamoDB: {str(e)}")
+    if assessment_id:
+        # Store to DynamoDB
+        try:
+            table = _get_ddb().Table(TABLE)
+            table.update_item(
+                Key={'assessment_id': assessment_id},
+                UpdateExpression='SET #status = :status, report_markdown = :report, used_ai = :ai',
+                ExpressionAttributeNames={
+                    '#status': 'status',
+                },
+                ExpressionAttributeValues={
+                    ':status': status,
+                    ':report': markdown,
+                    ':ai': use_ai,
+                }
+            )
+        except Exception as e:
+            print(f"Warning: Could not update DynamoDB: {str(e)}")
 
-    # Store to S3
-    try:
-        key = f"{assessment_id}/report.md"
-        s3.put_object(
-            Bucket=BUCKET,
-            Key=key,
-            Body=markdown,
-            ContentType='text/markdown',
-        )
-    except Exception as e:
-        print(f"Warning: Could not store to S3: {str(e)}")
+        # Store to S3
+        try:
+            key = f"{assessment_id}/report.md"
+            _get_s3().put_object(
+                Bucket=BUCKET,
+                Key=key,
+                Body=markdown,
+                ContentType='text/markdown',
+            )
+        except Exception as e:
+            print(f"Warning: Could not store to S3: {str(e)}")
 
     return {
         "assessment_id": assessment_id,

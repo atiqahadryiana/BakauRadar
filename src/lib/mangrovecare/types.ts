@@ -2,7 +2,7 @@ export type TreeCondition = "HEALTHY" | "FAIR" | "POOR" | "CRITICAL";
 
 export type RiskLevel = "LOW" | "MEDIUM" | "HIGH";
 
-export type SynthesisProvider = "auto" | "offline" | "gemini" | "openai";
+export type SynthesisProvider = "auto" | "offline" | "gemini" | "openai" | "groq";
 
 export type CanonicalFieldName =
   | "tree_id"
@@ -169,7 +169,7 @@ export interface GuardrailAudit {
 
 export interface SynthesisMetadata {
   provider_requested: SynthesisProvider;
-  provider_used: "offline-deterministic" | "gemini" | "openai";
+  provider_used: "offline-deterministic" | "gemini" | "openai" | "groq";
   model_used: string;
   fallback_reason?: string;
   prompt_system_instruction: string;

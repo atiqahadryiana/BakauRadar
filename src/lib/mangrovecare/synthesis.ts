@@ -179,6 +179,49 @@ async function callOpenAISynthesis(
   return parseJsonResponse(text);
 }
 
+async function callGroqSynthesis(
+  systemInstruction: string,
+  userPayload: string,
+  apiKey: string,
+  model: string
+): Promise<SynthesizedAssessment> {
+  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model,
+      temperature: 0.2,
+      max_tokens: 2048,
+      // gpt-oss models spend their token budget on internal reasoning unless
+      // told to keep it light — without this, content often comes back empty.
+      reasoning_effort: "low",
+      messages: [
+        { role: "system", content: systemInstruction },
+        { role: "user", content: userPayload },
+      ],
+    }),
+  });
+
+  if (!res.ok) {
+    const errBody = await res.text();
+    throw new Error(`Groq API HTTP ${res.status}: ${errBody.slice(0, 220)}`);
+  }
+
+  const data = (await res.json()) as {
+    choices?: Array<{ message?: { content?: string } }>;
+  };
+
+  const text = data.choices?.[0]?.message?.content;
+  if (!text) {
+    throw new Error("Groq API returned empty content.");
+  }
+
+  return parseJsonResponse(text);
+}
+
 export function auditSynthesisCompliance(
   assessment: SynthesizedAssessment,
   completeness: CompletenessReport,
@@ -259,6 +302,55 @@ export async function runDiagnosticSynthesis(
         prompt_user_payload: userPayload,
       },
     };
+  }
+
+  const groqKey =
+    (providerRequested === "groq" || providerRequested === "auto" ? options.apiKey : undefined) ||
+    process.env.GROQ_API_KEY ||
+    "";
+  const groqModel = options.model || process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+
+  if (providerRequested === "groq" || (providerRequested === "auto" && groqKey)) {
+    if (!groqKey) {
+      return {
+        assessment: runOfflineDeterministicSynthesis(rules),
+        metadata: {
+          provider_requested: providerRequested,
+          provider_used: "offline-deterministic",
+          model_used: "bakauradar-rule-synthesis-v1",
+          fallback_reason: "Groq API key not configured; fell back to deterministic offline synthesis.",
+          prompt_system_instruction: systemInstruction,
+          prompt_user_payload: userPayload,
+        },
+      };
+    }
+
+    try {
+      const llmAssessment = await callGroqSynthesis(systemInstruction, userPayload, groqKey, groqModel);
+      return {
+        assessment: llmAssessment,
+        metadata: {
+          provider_requested: providerRequested,
+          provider_used: "groq",
+          model_used: groqModel,
+          prompt_system_instruction: systemInstruction,
+          prompt_user_payload: userPayload,
+        },
+      };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      return {
+        assessment: runOfflineDeterministicSynthesis(rules),
+        metadata: {
+          provider_requested: providerRequested,
+          provider_used: "offline-deterministic",
+          model_used: "bakauradar-rule-synthesis-v1",
+          fallback_reason: `Groq synthesis failed (${msg}); safely fell back to deterministic offline synthesis.`,
+          prompt_system_instruction: systemInstruction,
+          prompt_user_payload: userPayload,
+        },
+      };
+    }
   }
 
   if (providerRequested === "gemini" || (providerRequested === "auto" && geminiKey)) {
