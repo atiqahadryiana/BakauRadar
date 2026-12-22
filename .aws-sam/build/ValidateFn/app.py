@@ -6,6 +6,24 @@ import datetime
 from common.constants import REQUIRED, SCALES, FIELD_LABELS
 
 
+def _is_number(val):
+    return isinstance(val, (int, float)) and not isinstance(val, bool)
+
+
+def _coerce_optional_number(val):
+    """Treat empty string as None; parse numeric strings for web form inputs."""
+    if val is None or (isinstance(val, str) and val.strip() == ""):
+        return None
+    if _is_number(val):
+        return val
+    if isinstance(val, str):
+        try:
+            return float(val.strip())
+        except ValueError:
+            return val
+    return val
+
+
 def handler(event, _ctx):
     """
     Validate inspector input. Missing fields do not stop the flow,
@@ -25,17 +43,40 @@ def handler(event, _ctx):
 
     # 2. Validate types and ranges
     errors = []
+    extra_labels = {
+        "gpsAccuracy": "GPS accuracy",
+        "elevation": "Elevation",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+    }
 
-    for k in ("height_m", "trunk_diameter_cm"):
-        v = d.get(k)
+    for k in ("height_m", "trunk_diameter_cm", "gpsAccuracy"):
+        v = _coerce_optional_number(d.get(k))
         if v is not None:
-            if not isinstance(v, (int, float)) or v < 0:
-                errors.append(f"{FIELD_LABELS[k]} must be a number >= 0")
+            if not _is_number(v) or v < 0:
+                label = FIELD_LABELS.get(k) or extra_labels.get(k, k)
+                errors.append(f"{label} must be a number >= 0")
+
+    elev = _coerce_optional_number(d.get("elevation"))
+    if elev is not None:
+        if not _is_number(elev):
+            errors.append("Elevation must be a number")
+
+    # Validate latitude and longitude ranges
+    lat = _coerce_optional_number(d.get("latitude"))
+    if lat is not None:
+        if not _is_number(lat) or not (-90 <= lat <= 90):
+            errors.append("Latitude must be between -90 and 90")
+
+    lng = _coerce_optional_number(d.get("longitude"))
+    if lng is not None:
+        if not _is_number(lng) or not (-180 <= lng <= 180):
+            errors.append("Longitude must be between -180 and 180")
 
     # 3. Validate enum values
     for k, scale in SCALES.items():
         v = d.get(k)
-        if v is not None and v not in scale:
+        if v is not None and v != "" and v not in scale:
             errors.append(
                 f"{FIELD_LABELS[k]}: '{v}' is not an allowed value. Allowed: {', '.join(scale.keys())}"
             )

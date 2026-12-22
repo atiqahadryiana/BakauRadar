@@ -54,4 +54,16 @@ manifest_hash = ""
 packagetype = "Zip"
 functions = ["SubmitFn"]
 
+[function_build_definitions.695f552b-39dd-42fa-901f-98f6b92a0327]
+codeuri = "C:\\Users\\adryi\\Desktop\\BakauRadar\\src\\summary"
+runtime = "python3.12"
+architecture = "x86_64"
+handler = "app.handler"
+manifest_hash = ""
+packagetype = "Zip"
+functions = ["SummaryFn"]
+
+[function_build_definitions.695f552b-39dd-42fa-901f-98f6b92a0327.metadata]
+BuildMethod = "makefile"
+
 [layer_build_definitions]

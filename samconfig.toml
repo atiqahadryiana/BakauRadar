@@ -1,0 +1,19 @@
+version = 0.1
+
+[default.global.parameters]
+stack_name = "bakauradar-app"
+
+[default.build.parameters]
+cached = true
+parallel = true
+
+[default.deploy.parameters]
+capabilities       = "CAPABILITY_IAM"
+region             = "ap-southeast-5"
+resolve_s3         = true
+profile            = "sandbox"
+parameter_overrides = [
+  "ModelId=anthropic.claude-opus-5",
+  "KiroApiKey=ksk_MPt2teK0jAXJ8Ghx6JftDYOuN2LjYGoP",
+  "GroqApiKey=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"
+]

@@ -99,7 +99,7 @@ def main():
 
     # Save to file
     report_file = f"demo_report_{date.today().isoformat()}.md"
-    with open(report_file, "w") as f:
+    with open(report_file, "w", encoding="utf-8") as f:
         f.write(result["report_markdown"])
     print()
     print(f"Report saved to: {report_file}")

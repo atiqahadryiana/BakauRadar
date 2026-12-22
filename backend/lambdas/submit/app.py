@@ -8,11 +8,29 @@ import boto3
 from datetime import datetime
 from decimal import Decimal
 
-ddb = boto3.resource('dynamodb')
-sfn = boto3.client('stepfunctions')
+_ddb = None
+_sfn = None
 
 TABLE = os.environ.get('TABLE', 'MangroveAssessments')
 STEP_FUNCTION_ARN = os.environ.get('STEP_FUNCTION_ARN')
+
+
+def _get_region():
+    return os.environ.get('AWS_REGION') or os.environ.get('AWS_DEFAULT_REGION') or 'ap-southeast-5'
+
+
+def _get_ddb():
+    global _ddb
+    if _ddb is None:
+        _ddb = boto3.resource('dynamodb', region_name=_get_region())
+    return _ddb
+
+
+def _get_sfn():
+    global _sfn
+    if _sfn is None:
+        _sfn = boto3.client('stepfunctions', region_name=_get_region())
+    return _sfn
 
 
 def convert_to_dynamodb_types(obj):
@@ -35,7 +53,8 @@ def handler(event, context):
     """
     try:
         # Parse input
-        body = json.loads(event.get('body', '{}'))
+        raw_body = event.get('body') or '{}'
+        body = json.loads(raw_body) if isinstance(raw_body, str) else raw_body
         input_data = body.get('input', {})
 
         # Generate assessment ID
@@ -45,7 +64,7 @@ def handler(event, context):
         input_data_safe = convert_to_dynamodb_types(input_data)
 
         # Store in DynamoDB
-        table = ddb.Table(TABLE)
+        table = _get_ddb().Table(TABLE)
         table.put_item(
             Item={
                 'assessment_id': assessment_id,
@@ -63,7 +82,7 @@ def handler(event, context):
             'input': input_data,
         }
 
-        sfn.start_execution(
+        _get_sfn().start_execution(
             stateMachineArn=STEP_FUNCTION_ARN,
             name=assessment_id,
             input=json.dumps(execution_input, default=str),
@@ -85,6 +104,9 @@ def handler(event, context):
         print(f'Error: {str(e)}')
         return {
             'statusCode': 500,
-            'headers': {'Content-Type': 'application/json'},
+            'headers': {
+                'Content-Type': 'application/json',
+                'Access-Control-Allow-Origin': '*',
+            },
             'body': json.dumps({'error': str(e)}),
         }

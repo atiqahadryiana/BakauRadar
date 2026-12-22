@@ -194,3 +194,38 @@ def test_observations_too_long():
     result = validate_handler(event, None)
     assert result["validation"]["is_complete"] is False
     assert any("exceed" in err.lower() for err in result["validation"]["errors"])
+
+
+def test_location_and_form_string_fields():
+    """Location fields, negative elevation, empty strings, and invalid gpsAccuracy are handled safely."""
+    valid_event = {
+        "input": {
+            "tree_id": "MNG-001",
+            "species": "Rhizophora apiculata",
+            "height_m": "",
+            "trunk_diameter_cm": "25.5",
+            "tree_condition": "Fair",
+            "root_condition": "",
+            "latitude": 3.3298,
+            "longitude": "101.5184",
+            "gpsAccuracy": "5.2",
+            "elevation": -1.5,
+        }
+    }
+    valid_result = validate_handler(valid_event, None)
+    assert valid_result["validation"]["errors"] == []
+
+    invalid_event = {
+        "input": {
+            "gpsAccuracy": -3,
+            "elevation": "bad",
+            "latitude": True,
+            "longitude": 200,
+        }
+    }
+    invalid_result = validate_handler(invalid_event, None)
+    errs = invalid_result["validation"]["errors"]
+    assert any("gps accuracy" in e.lower() for e in errs)
+    assert any("elevation" in e.lower() for e in errs)
+    assert any("latitude" in e.lower() for e in errs)
+    assert any("longitude" in e.lower() for e in errs)

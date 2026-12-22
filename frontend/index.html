@@ -884,17 +884,7 @@
                             <div class="input-hint">Decimal format (e.g., 101.5184)</div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="gpsAccuracy">GPS Accuracy (meters)</label>
-                            <input type="number" id="gpsAccuracy" name="gpsAccuracy" step="0.1" placeholder="e.g., 5">
-                            <div class="input-hint">Estimated accuracy of GPS reading</div>
-                        </div>
 
-                        <div class="form-group">
-                            <label for="elevation">Elevation (meters)</label>
-                            <input type="number" id="elevation" name="elevation" step="0.1" placeholder="e.g., 2.5">
-                            <div class="input-hint">Height above sea level</div>
-                        </div>
                     </div>
 
                     <!-- GET CURRENT LOCATION BUTTON -->
@@ -1289,18 +1279,13 @@
                     // Fill form fields
                     document.getElementById('latitude').value = lat.toFixed(6);
                     document.getElementById('longitude').value = lng.toFixed(6);
-                    document.getElementById('gpsAccuracy').value = accuracy;
-                    
-                    if (altitude !== null) {
-                        document.getElementById('elevation').value = altitude.toFixed(1);
-                    }
 
                     // Update map
                     updateMapLocation();
                     updateCompleteness();
 
                     // Show success message
-                    statusDiv.textContent = `✅ Location found! Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}, Accuracy: ±${accuracy}m`;
+                    statusDiv.textContent = `✅ Location found! Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}`;
                     statusDiv.style.color = '#15803D';
 
                     // Reset button
@@ -1360,12 +1345,14 @@
             }
         }
 
-        async function handleSubmit() {
+        async function handleSubmit(submitEvent) {
             // Show loading state
-            const btn = event.target;
-            const originalText = btn.textContent;
-            btn.textContent = '⏳ Submitting...';
-            btn.disabled = true;
+            const btn = (submitEvent && submitEvent.target) || document.querySelector('#inspection button.btn-primary');
+            const originalText = btn ? btn.textContent : '🚀 Generate Assessment';
+            if (btn) {
+                btn.textContent = '⏳ Submitting...';
+                btn.disabled = true;
+            }
 
             const formData = {
                 // Location
@@ -1373,8 +1360,6 @@
                 plotLocation: document.getElementById('plotLocation').value,
                 latitude: parseFloat(document.getElementById('latitude').value),
                 longitude: parseFloat(document.getElementById('longitude').value),
-                gpsAccuracy: document.getElementById('gpsAccuracy').value,
-                elevation: document.getElementById('elevation').value,
                 
                 // Tree ID
                 tree_id: document.getElementById('treeId').value,
@@ -1452,8 +1437,10 @@
                 console.error('Submit error:', error);
                 alert(`Error submitting assessment: ${error.message}`);
             } finally {
-                btn.textContent = originalText;
-                btn.disabled = false;
+                if (btn) {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
             }
         }
 
@@ -1610,12 +1597,6 @@
                                     <td><strong>Longitude</strong></td>
                                     <td>${data.longitude}°</td>
                                 </tr>
-                                <tr>
-                                    <td><strong>GPS Accuracy</strong></td>
-                                    <td>${data.gpsAccuracy || '—'} m</td>
-                                    <td><strong>Elevation</strong></td>
-                                    <td>${data.elevation || '—'} m</td>
-                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1708,14 +1689,6 @@
                                 <tr>
                                     <td><strong>Longitude</strong></td>
                                     <td>${data.longitude}°</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>GPS Accuracy</strong></td>
-                                    <td>${data.gpsAccuracy || '—'} m</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Elevation</strong></td>
-                                    <td>${data.elevation || '—'} m</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1915,8 +1888,6 @@
 |-----------|-------|
 | Latitude | ${data.latitude}° |
 | Longitude | ${data.longitude}° |
-| GPS Accuracy | ${data.gpsAccuracy || '—'} m |
-| Elevation | ${data.elevation || '—'} m |
 
 ## Tree Information
 
