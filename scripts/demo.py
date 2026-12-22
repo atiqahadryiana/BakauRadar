@@ -15,8 +15,8 @@ import os
 import json
 from datetime import date
 
-# Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
+# Add backend/lambdas to path
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend", "lambdas"))
 
 from validate.app import handler as validate_handler
 from rules.app import handler as rules_handler

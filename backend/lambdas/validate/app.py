@@ -3,7 +3,11 @@
 
 import re
 import datetime
-from common.constants import REQUIRED, SCALES, FIELD_LABELS
+import sys
+import os
+# Add parent directory (lambdas/) to path so we can import shared
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from shared.constants import REQUIRED, SCALES, FIELD_LABELS
 
 
 def _is_number(val):

@@ -3,5 +3,6 @@
 import sys
 import os
 
-# Add src to path so tests can import common, validate, rules, etc.
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+# Add backend/lambdas to path so tests can import shared, validate, rules, etc.
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend", "lambdas"))
+

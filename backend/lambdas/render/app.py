@@ -4,9 +4,12 @@
 
 import json
 import os
+import sys
 import boto3
 from datetime import date
-from common.constants import MANDATORY_LABEL, MANDATORY_STATEMENT
+# Add parent directory (lambdas/) to path so we can import shared
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from shared.constants import MANDATORY_LABEL, MANDATORY_STATEMENT
 
 _ddb = None
 _s3 = None

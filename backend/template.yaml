@@ -99,7 +99,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: bakauradar-validate
-      CodeUri: src/validate/
+      CodeUri: lambdas/validate/
       Handler: app.handler
       Role: !GetAtt LambdaRole.Arn
 
@@ -108,7 +108,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: bakauradar-rules
-      CodeUri: src/rules/
+      CodeUri: lambdas/rules/
       Handler: app.handler
       Role: !GetAtt LambdaRole.Arn
 
@@ -117,7 +117,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: bakauradar-postcheck
-      CodeUri: src/postcheck/
+      CodeUri: lambdas/postcheck/
       Handler: app.handler
       Role: !GetAtt LambdaRole.Arn
 
@@ -126,7 +126,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: bakauradar-narrate
-      CodeUri: src/narrate/
+      CodeUri: lambdas/narrate/
       Handler: app.handler
       Role: !GetAtt LambdaRole.Arn
       Timeout: 90
@@ -136,7 +136,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: bakauradar-render
-      CodeUri: src/render/
+      CodeUri: lambdas/render/
       Handler: app.handler
       Role: !GetAtt LambdaRole.Arn
 
@@ -145,7 +145,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: bakauradar-submit
-      CodeUri: src/submit/
+      CodeUri: lambdas/submit/
       Handler: app.handler
       Role: !GetAtt SubmitLambdaRole.Arn
       Environment:
