@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { Ruler } from 'lucide-react'
-import { FormGrid } from '@/components/FormGrid'
+import { FormGrid } from '@/components/forms/FormGrid'
 import MeasurementInput from './MeasurementInput'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
