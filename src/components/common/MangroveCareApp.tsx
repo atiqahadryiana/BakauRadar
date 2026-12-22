@@ -24,7 +24,7 @@ import {
   Sparkles,
   UserCheck,
 } from "lucide-react";
-import RegistryView from "@/components/RegistryView";
+import RegistryView from "@/components/report/RegistryView";
 import { MANGROVE_TAXONOMY_DB } from "@/lib/mangrovecare/taxonomy";
 import type {
   AssessmentPipelineResponse,

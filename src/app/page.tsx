@@ -1,4 +1,4 @@
-import MangroveCareApp from "@/components/MangroveCareApp";
+import MangroveCareApp from "@/components/common/MangroveCareApp";
 
 export default function HomePage() {
   return <MangroveCareApp />;

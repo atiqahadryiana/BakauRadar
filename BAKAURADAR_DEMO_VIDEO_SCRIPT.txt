@@ -1,0 +1,201 @@
+================================================================================
+BAKAURADAR — 5-MINUTE DEMO VIDEO SCRIPT & RECORDING GUIDE
+(Aligned 1-to-1 With "Demo Video Guidelines — Maximum 5 Minutes")
+================================================================================
+Target Filename : CA26_<Team>_<University>_Demo.mp4
+Format          : MP4 (H.264), <= 200 MB, 1080p (1920x1080) or 720p (1280x720)
+Duration        : 4:40 – 4:55 (strictly <= 5:00)
+Recording Rule  : Screen recording of the running app ONLY (NO presentation
+                  slides; NO showing .env.local, API keys, passwords, or PII).
+
+--------------------------------------------------------------------------------
+PRE-RECORDING CHECKLIST (DO THIS BEFORE HITTING RECORD!)
+--------------------------------------------------------------------------------
+[ ] Close ".env.local" in your editor and close the "API keys | Kiro Web"
+    browser tab so no secret keys appear on screen.
+[ ] Open ONLY the running BakauRadar web app in a clean browser window at
+    100%–110% zoom so text is crisp and readable (1080p or 720p).
+[ ] Keep AWS Console (Step Functions / Bedrock / DynamoDB) or a terminal with
+    no credentials visible in a separate tab if you want to show AWS briefly
+    during Section 4 (optional; speaking clearly while showing the app works too).
+[ ] Have one clean test scenario ready (MNG-001 at Kuala Selangor Nature Park)
+    AND one intentional bad-input test (e.g., invalid Tree ID or missing
+    observation) for Section 4.
+[ ] Test your microphone audio level before recording the full take.
+
+--------------------------------------------------------------------------------
+TIMEBOX 1 — START WITH THE PROBLEM (0:00 – 0:30)
+Goal: One clear sentence covering App Name, Target User, Problem, Why AI.
+Do NOT start with the logo or a long intro!
+--------------------------------------------------------------------------------
+ON SCREEN:
+- Start directly on the BakauRadar Inspection form (do NOT linger on the logo).
+
+VOICEOVER (Approx. 65 words / ~25 seconds):
+"Coastal rangers and environmental officers in Malaysia still inspect mangrove
+trees using paper forms and inconsistent spreadsheets—causing misspelled site
+names, missing GPS coordinates, and hours of delayed reporting while coastal
+erosion worsens. BakauRadar is an AI-assisted mangrove inspection platform for
+forestry teams and conservation groups that turns raw, incomplete field notes
+into verified, actionable risk assessment reports in seconds—using AI safely to
+synthesize multi-system observations without ever fabricating missing data."
+
+--------------------------------------------------------------------------------
+TIMEBOX 2 — SHOW THE MAIN FLOW (0:30 – 2:00)  [Easy to Use]
+Goal: Record running app end-to-end: Start -> Input -> Process -> Output.
+Focus on ONE main flow only. Keep it logical and self-explanatory.
+--------------------------------------------------------------------------------
+ON SCREEN (Step-by-step clicks):
+1. [0:30 - 0:45] Section "1. Identification":
+   - Type "1" into Tree ID -> click outside so it auto-formats to "MNG-001".
+   - Click Species -> type "Bakau Minyak" -> select "Rhizophora apiculata".
+2. [0:45 - 1:05] Section "Site & Plot Context":
+   - Select State: "Perak" -> select Site / Reserve: "Matang Mangrove Forest
+     Reserve" (or use "Try a sample" -> "Fair" for Kuala Selangor Nature Park)
+     and show the MapPicker automatically flying to the reserve and populating
+     coordinates!
+   - Point briefly at the GPS button / pin on the MapLibre GL map.
+   - Enter Plot Code: "T1-P3".
+3. [1:05 - 1:25] Section "2. Reported Tree Condition" & "3. Sub-System Observations":
+   - Click "FAIR".
+   - Fill Root Condition: "Partially exposed roots observed"
+   - Fill Leaf / Canopy Condition: "Healthy"
+   - Leave Soil Condition and Water Condition blank (shows "Leave blank if Not
+     Recorded" and real-time Completeness Progress Bar updating!).
+   - Expand "4. Stressors & Field Notes" -> Signs of Erosion: "Soil erosion
+     near base".
+4. [1:25 - 1:40] Click "Generate & Save Assessment":
+   - App automatically validates, runs the assessment pipeline, and navigates
+     to the "Preview" tab.
+5. [1:40 - 2:00] Show Output across Tabs:
+   - On "Preview" tab: point out the 3 KPI cards (FAIR classification, MEDIUM
+     risk, Completeness %), Key Findings, Recommended Actions, and Follow-up
+     Required ("Within 3 months").
+   - Click "Report" tab -> show "Full Report" (with branded letterhead & "Save
+     as PDF" button) and click "AI Summary" -> "Generate AI Summary" to show
+     the 5-section structured narrative + verification disclaimer.
+
+VOICEOVER (Approx. 170 words / ~85 seconds):
+"Let me walk you through the main workflow from start to finish.
+In the Inspection tab, I enter Tree ID '1'—BakauRadar automatically formats it
+to MNG-001. Next, I search Species by its local Malay name, 'Bakau Minyak', and
+select Rhizophora apiculata. Under Site and Plot Context, I pick Perak and
+choose Matang Mangrove Forest Reserve from 153 documented Malaysian mangrove
+reserves—the interactive map immediately flies to the reserve and fills the GPS
+coordinates.
+
+I select 'FAIR' for Reported Tree Condition, enter 'Partially exposed roots'
+and 'Healthy' leaves, and add 'Soil erosion near base'. Notice Soil and Water
+stay blank, and the completeness bar updates live at the top.
+
+Now I click 'Generate & Save Assessment'. In under a second, BakauRadar runs
+validation and deterministic ecological rules, and takes us to the Preview tab
+showing FAIR condition, MEDIUM risk, key findings, observation-linked actions,
+and a 3-month follow-up interval. In the Report tab, I can save the full
+branded report as PDF or switch to AI Summary to generate the 5-section
+narrative with the mandatory field-verification disclaimer."
+
+--------------------------------------------------------------------------------
+TIMEBOX 3 — PROVE REAL-WORLD IMPACT (2:00 – 3:30)  [Clear Impact, Usable]
+Goal: ONE real-life scenario: Before -> During -> After + >= 1 measurable
+indicator (time saved, reduced errors, faster decision-making, etc.).
+--------------------------------------------------------------------------------
+ON SCREEN:
+- Stay on the completed MNG-001 Preview / Report view, or briefly toggle back to
+  Site & Plot Context + Report (Save as PDF) to visually prove each point.
+
+VOICEOVER (Approx. 175 words / ~85 seconds):
+"Let's look at one real-life scenario: a field officer inspecting tidal-zone
+mangroves in Kuala Selangor.
+
+BEFORE BakauRadar, the officer wrote notes on paper at the mudflat, manually
+copied GPS coordinates later, typed site names inconsistently—like 'KS Mangrove'
+versus 'Kuala Selangor'—and spent 15 to 20 minutes back at the office compiling
+a formatted risk report. Critical compounding stressors like root exposure plus
+active soil erosion were easy to overlook.
+
+DURING the inspection WITH BakauRadar, the officer selects a standardized
+reserve from 153 pre-mapped sites, captures GPS on the map in one tap, and logs
+even partial observations—just 6 out of 14 fields—directly on a tablet or
+phone.
+
+AFTER clicking Generate, BakauRadar delivers three measurable improvements:
+First, time saved: report generation drops from roughly 15–20 minutes of manual
+write-up to under 4 seconds end-to-end, and GPS capture takes seconds instead
+of manual lookup. Second, reduced errors: standardized species taxonomy and
+locked MNG-XXX formatting eliminate naming and coordinate typos. Third, faster
+decision-making: compounding root and erosion stressors automatically trigger
+concrete conservation actions—like installing biodegradable coir logs or bamboo
+silt traps—and a targeted 3-month follow-up."
+
+--------------------------------------------------------------------------------
+TIMEBOX 4 — HOW IT IS BUILT & RELIABILITY (3:30 – 4:20)  [Built on AWS]
+Goal: Show Stability, Safe Output Behavior, Responsible AI Usage.
+Demonstrate incorrect input handling + guardrails + Bedrock model + data/limits.
+--------------------------------------------------------------------------------
+ON SCREEN (Live demo of invalid input + guardrail):
+1. [3:30 - 3:50] Click "Reset" (top right) -> Leave Species empty or enter an
+   invalid format / omit sub-system observations -> Click "Generate & Save
+   Assessment".
+   - Show the red "Completeness Gate Rejected Input" alert banner with clickable
+     field anchor links (NO crash, clear guidance!).
+2. [3:50 - 4:05] Scroll/show the "Leave blank if Not Recorded" fields & Report
+   tab compliance banner ("PRELIMINARY AI-GENERATED ASSESSMENT" + field
+   verification disclaimer).
+3. [4:05 - 4:20] Keep the clean Report/Preview tab visible while explaining AWS &
+   Bedrock reliability + 1 limitation.
+
+VOICEOVER (Approx. 125 words / ~50 seconds):
+"To show reliability and responsible AI: if I click Reset and submit with
+missing mandatory fields, BakauRadar does not crash or pass bad data to AI. Its
+Completeness Gate blocks the submission and focuses an accessible error summary
+with direct links to fix each field.
+
+On AWS, submissions run through API Gateway, AWS Lambda, and a 5-step AWS Step
+Functions pipeline—Validate, Rules, Narrate, PostCheck, and Render—storing
+records in DynamoDB and Markdown reports in S3. At the core, Narrate uses Amazon
+Bedrock's Converse API with forced JSON tool schemas—designed for Anthropic
+Claude / Amazon Nova Lite—while our deterministic rule engine locks the
+condition and risk levels so the LLM can never alter severity or invent
+unrecorded numbers. If Bedrock is unavailable, it safely falls back to
+rule-based output.
+
+Only submitted inspection data is stored—no personal tracking—and as a known
+limitation, risk thresholds are prototype defaults requiring calibration and
+on-site verification by a qualified environmental officer."
+
+--------------------------------------------------------------------------------
+TIMEBOX 5 — GROWTH POTENTIAL & CLOSE (4:20 – 5:00)  [Can Grow, Clear Pitch]
+Goal: Where else at larger scale + 3–6 month plan + impact number + 1-line
+takeaway.
+--------------------------------------------------------------------------------
+ON SCREEN:
+- Show the clean BakauRadar interface (Preview or Report tab), steady and
+  readable.
+
+VOICEOVER (Approx. 95 words / ~40 seconds):
+"Because BakauRadar is 100% serverless on AWS—using on-demand DynamoDB, Lambda,
+S3, and Amazon Location Service—it can scale immediately from a single field
+team to university forestry classes, state forestry departments, NGOs, and
+mangrove communities across ASEAN.
+
+Over the next 3 to 6 months, our roadmap adds: Amazon Cognito authentication
+for multi-team workspaces, Bedrock Vision multimodal analysis on uploaded field
+photos, Bahasa Malaysia and regional localization, and longitudinal tree-health
+trend tracking.
+
+With under 4-second reporting at roughly 3 to 5 dollars per 1,000 inspections,
+BakauRadar turns everyday coastal field notes into fast, verifiable,
+AI-safeguarded mangrove protection. Thank you."
+
+--------------------------------------------------------------------------------
+FINAL UPLOAD CHECKLIST (BEFORE SUBMITTING)
+--------------------------------------------------------------------------------
+[ ] Total runtime is <= 5:00 (aim for ~4:45).
+[ ] No presentation slides used — live running app screen recording throughout.
+[ ] No .env.local, AWS keys, Supabase keys, or personal emails visible anywhere.
+[ ] Exported as MP4 (H.264), 1080p or 720p, file size <= 200 MB.
+[ ] Named strictly: CA26_<Team>_<University>_Demo.mp4
+[ ] Played back from start to finish on ANOTHER device/player to verify audio,
+    video clarity, and UI readability before uploading.
+================================================================================
