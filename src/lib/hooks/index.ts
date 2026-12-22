@@ -1,15 +1,21 @@
-export { useAssessmentForm, EMPTY_FORM, CONDITION_OPTIONS, computeLiveCompleteness } from "./useAssessmentForm";
-export type { UseAssessmentFormReturn } from "./useAssessmentForm";
+// Assessment domain hooks
+export {
+  useAssessmentForm,
+  EMPTY_FORM,
+  CONDITION_OPTIONS,
+  computeLiveCompleteness,
+} from "./assessment";
+export type { UseAssessmentFormReturn } from "./assessment";
+export { useAssessmentAPI } from "./assessment";
+export type { AssessApiResponse } from "./assessment";
 
-export { useAssessmentAPI } from "./useAssessmentAPI";
-export type { AssessApiResponse } from "./useAssessmentAPI";
+// Registry domain hooks
+export { useRegistry, EMPTY_SUMMARY } from "./registry";
 
-export { useRegistry, EMPTY_SUMMARY } from "./useRegistry";
+// Verification domain hooks
+export { useVerification } from "./verification";
+export type { ActiveRecordMeta } from "./verification";
 
-export { useVerification } from "./useVerification";
-export type { ActiveRecordMeta } from "./useVerification";
-
-export { useValidationErrors } from "./useValidationErrors";
-
-export { useProviderStatus } from "./useProviderStatus";
-export type { ProviderStatus } from "./useProviderStatus";
+// Common hooks
+export { useValidationErrors, useProviderStatus } from "./common";
+export type { ProviderStatus } from "./common";
