@@ -9,15 +9,13 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![Python](https://img.shields.io/badge/Python_3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS_SAM-232F3E?style=for-the-badge)
+<br>
+<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/11.png" width="60" alt="SDG 11: Sustainable Cities and Communities">
+<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/13.png" width="60" alt="SDG 13: Climate Action">
+<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/14.png" width="60" alt="SDG 14: Life Below Water">
+<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/15.png" width="60" alt="SDG 15: Life on Land">
 
 <br>
-
-<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/11.png" width="90" alt="SDG 11: Sustainable Cities and Communities">
-<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/13.png" width="90" alt="SDG 13: Climate Action">
-<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/14.png" width="90" alt="SDG 14: Life Below Water">
-<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/15.png" width="90" alt="SDG 15: Life on Land">
-
-<br><br>
 
 [Overview](#-overview) · [Quick Start](#-quick-start) · [Testing](#-testing) · [Structure](#-project-structure) · [Docs](#-documentation)
 
