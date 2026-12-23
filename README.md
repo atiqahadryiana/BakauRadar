@@ -1,12 +1,107 @@
-# BakauRadar
+<div align="center">
 
-**AI-assisted mangrove inspection & preliminary risk assessment platform for Malaysia and Southeast Asia.**
+# 🌿 BakauRadar
 
-BakauRadar combines a static-export Next.js 15 workbench (client-side 4-layer ecological validation, deterministic rule scoring, and optional Groq/Gemini/OpenAI synthesis with offline fallback) with an AWS SAM / Step Functions Python backend for serverless report generation.
+### AI-assisted mangrove inspection & preliminary risk assessment<br>for Malaysia and Southeast Asia
+
+![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Python](https://img.shields.io/badge/Python_3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS_SAM-232F3E?style=for-the-badge)
+<br>
+<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/11.png" width="60" alt="SDG 11: Sustainable Cities and Communities">
+<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/13.png" width="60" alt="SDG 13: Climate Action">
+<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/14.png" width="60" alt="SDG 14: Life Below Water">
+<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/15.png" width="60" alt="SDG 15: Life on Land">
+
+<br>
+
+[Overview](#-overview) · [Quick Start](#-quick-start) · [Testing](#-testing) · [Structure](#-project-structure) · [Docs](#-documentation)
+
+</div>
 
 ---
 
-## Project Structure
+## 🔭 Overview
+
+**BakauRadar** pairs a static-export web workbench with a serverless Python backend to support mangrove field inspections.
+
+| | Feature | Description |
+|:-:|---|---|
+| 🌱 | **4-layer validation** | Client-side ecological checks on inspection data |
+| 📏 | **Rule-based scoring** | Deterministic condition and risk assessment |
+| 🤖 | **AI synthesis** | Optional Groq, Gemini or OpenAI narrative |
+| 📴 | **Offline fallback** | Works without an API key using the rules engine |
+| ☁️ | **Serverless reports** | AWS SAM and Step Functions report generation |
+
+### Backend pipeline
+
+```mermaid
+flowchart LR
+    A[📝 Submit] --> B[✅ Validate]
+    B --> C[📏 Rules]
+    C --> D[🤖 Narrate]
+    D --> E[🛡️ Postcheck]
+    E --> F[📄 Render]
+```
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- **Node.js 22+** and **npm** (`npm test` relies on `--experimental-strip-types`)
+- **Python 3.12+** and `pip` (only for backend Lambdas and `pytest`)
+
+### 1. Set up the environment
+
+```bash
+cp .env.local.example .env.local
+```
+
+> [!TIP]
+> API keys are optional. Without one, the pipeline runs on the deterministic offline rules engine.
+
+### 2. Run the web app
+
+```bash
+npm install
+npm run dev
+```
+
+Then open <http://localhost:3000>.
+
+### 3. Build for production
+
+```bash
+npm run build   # static site is written to out/
+```
+
+### 4. Run the Python demo (optional)
+
+```bash
+pip install -r requirements.txt
+python scripts/demo.py
+```
+
+---
+
+## 🧪 Testing
+
+| Scope | Command |
+|---|---|
+| TypeScript type check | `npx tsc --noEmit` |
+| Pipeline unit tests (`src/lib/mangrovecare/__tests__/`) | `npm test` |
+| Backend unit and integration tests (`tests/`) | `pytest -q` |
+
+---
+
+## 🗂 Project Structure
+
+<details>
+<summary><b>Click to expand the full tree</b></summary>
 
 ```text
 BakauRadar/
@@ -82,75 +177,24 @@ BakauRadar/
 └── docs/                           # Architecture, design, guides, pitch & archive docs
 ```
 
----
-
-## How to Run
-
-### Prerequisites
-- **Node.js 22+** (required for `npm test` with `--experimental-strip-types`) and **npm**
-- **Python 3.12+** and `pip` (only required for backend Lambdas / `pytest`)
-
-### 1. Environment Setup
-Copy `.env.local.example` to `.env.local` and configure any optional keys:
-
-```bash
-cp .env.local.example .env.local
-```
-
-> Without an API key, the inspection pipeline automatically runs using the deterministic offline rules engine.
-
-### 2. Run the Web App Locally
-
-```bash
-npm install
-npm run dev
-```
-
-Open `http://localhost:3000` in your browser.
-
-### 3. Production Build (Static Export)
-
-```bash
-npm run build
-```
-
-This outputs the static site to `out/`.
-
-### 4. Local Python Pipeline Demo (Optional)
-
-```bash
-pip install -r requirements.txt
-python scripts/demo.py
-```
+</details>
 
 ---
 
-## How to Test
+## 📚 Documentation
 
-### TypeScript Type Check & Pipeline Unit Tests
-
-```bash
-npx tsc --noEmit
-npm test
-```
-
-`npm test` runs Node's built-in test runner against `src/lib/mangrovecare/__tests__/*.test.ts`.
-
-### Python Backend Unit & Integration Tests
-
-```bash
-pytest -q
-```
-
-`pytest` runs all backend Lambda and pipeline integration tests in `tests/`.
+| Folder | Contents |
+|---|---|
+| `docs/architecture/` | System design, workflows and tech stack inventory |
+| `docs/design/` | Botanical design system, responsive specs and accessibility notes |
+| `docs/guides/` | Deployment, map/geolocation and operational guides |
+| `docs/pitch/` | Hackathon briefs, pitch decks and review docs |
+| `docs/archive/` | Historical refactor summaries and verification logs |
 
 ---
 
-## Documentation
+<div align="center">
 
-Additional design specs, deployment guides, architecture notes, and pitch materials are organized under `docs/`:
-- `docs/architecture/` — System design, workflows, and tech stack inventory
-- `docs/design/` — Botanical design system, responsive specs, and accessibility notes
-- `docs/guides/` — Deployment, map/geolocation, and operational guides
-- `docs/pitch/` — Hackathon briefs, pitch decks, and review docs
-- `docs/archive/` — Historical refactor summaries and verification logs
+🌊 **Protecting mangroves, one inspection at a time** 🌊
+
+</div>
